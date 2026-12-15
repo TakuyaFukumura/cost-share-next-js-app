@@ -47,6 +47,9 @@ describe('解説ページ', () => {
         expect(screen.getByRole('heading', {name: 'アパート向けの主要な光回線を比較'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: 'enひかりの詳細'})).toBeInTheDocument();
         expect(screen.getByText('契約期間と初期費用')).toBeInTheDocument();
+        expect(screen.getByText('IPv6接続オプションが必要かの判断ポイント')).toBeInTheDocument();
+        expect(screen.getByText(/IPv6 IPoE方式への変更で改善する可能性があります/))
+            .toBeInTheDocument();
         expect(screen.getByText('スマートフォンとの割引')).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '申し込みから開通までの流れ'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '開通工事または回線切替を行う'})).toBeInTheDocument();

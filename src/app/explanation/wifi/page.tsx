@@ -200,6 +200,31 @@ export default function WifiExplanationPage() {
                                 </dd>
                             </div>
                             <div>
+                                <dt className="font-bold text-gray-900 dark:text-gray-100">
+                                    IPv6接続オプションが必要かの判断ポイント
+                                </dt>
+                                <dd className="mt-1">
+                                    <ul className="list-disc space-y-2 pl-5 leading-7">
+                                        <li>
+                                            今の接続がIPv6 IPoEに対応しているか、契約先やルーターの設定画面で確認します。
+                                            すでに利用できているなら、同じ目的のオプションを重ねて申し込む必要はない場合があります。
+                                        </li>
+                                        <li>
+                                            夜間など混雑する時間帯だけ速度が大きく落ち、IPv4 PPPoE接続を利用している場合は、
+                                            IPv6 IPoE方式への変更で改善する可能性があります。ただし、速度の改善を保証するものではありません。
+                                        </li>
+                                        <li>
+                                            速度に困っていなければ、追加料金を払ってまで申し込む必要性は低めです。
+                                            まず時間帯を変えて速度を測り、必要を感じてから検討しましょう。
+                                        </li>
+                                        <li>
+                                            申し込む前に、利用したい接続方式にルーターが対応しているか確認します。
+                                            アパートの配線方式や建物内の共有設備がボトルネックの場合、IPv6オプションだけでは解消しないことがあります。
+                                        </li>
+                                    </ul>
+                                </dd>
+                            </div>
+                            <div>
                                 <dt className="font-bold text-gray-900 dark:text-gray-100">スマートフォンとの割引</dt>
                                 <dd className="mt-1 leading-7">
                                     UQ mobile・ahamo・povoの対象利用者は、条件を満たして申請するとenひかりの月額料金から110円（税込）割引になる
