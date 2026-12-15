@@ -3,6 +3,7 @@ import '@testing-library/jest-dom';
 import ExplanationIndexPage from '@/app/explanation/page';
 import CalculationExplanationPage from '@/app/explanation/calculation/page';
 import RentSubsidyExplanationPage from '@/app/explanation/rent-subsidy/page';
+import WifiExplanationPage from '@/app/explanation/wifi/page';
 
 describe('解説ページ', () => {
     it('解説一覧に各記事へのカードリンクと計算ページへのリンクを表示する', () => {
@@ -13,6 +14,8 @@ describe('解説ページ', () => {
             .toHaveAttribute('href', '/explanation/calculation');
         expect(screen.getByRole('link', {name: /家賃補助を受ける場合の考え方/}))
             .toHaveAttribute('href', '/explanation/rent-subsidy');
+        expect(screen.getByRole('link', {name: /家庭用Wi-Fiの選び方と料金の目安/}))
+            .toHaveAttribute('href', '/explanation/wifi');
         expect(screen.getByRole('link', {name: '家計負担割合の計算に戻る'})).toHaveAttribute('href', '/');
     });
 
@@ -32,6 +35,18 @@ describe('解説ページ', () => {
 
         expect(screen.getByRole('heading', {name: '家賃補助を受ける場合の考え方'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '公平性を考える代表的な方法'})).toBeInTheDocument();
+        expect(screen.getByRole('link', {name: '解説一覧に戻る'}))
+            .toHaveAttribute('href', '/explanation');
+    });
+
+    it('家庭用Wi-Fiの記事で選び方、料金例、公式情報へのリンクを表示する', () => {
+        render(<WifiExplanationPage/>);
+
+        expect(screen.getByRole('heading', {name: '家庭用Wi-Fiの選び方と料金の目安'})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: 'まずは3つの方式を比較'})).toBeInTheDocument();
+        expect(screen.getByText('通常 5,280円', {exact: false})).toBeInTheDocument();
+        expect(screen.getByRole('link', {name: 'ドコモ光 料金プラン'}))
+            .toHaveAttribute('href', 'https://www.docomo.ne.jp/internet/hikari/charge/');
         expect(screen.getByRole('link', {name: '解説一覧に戻る'}))
             .toHaveAttribute('href', '/explanation');
     });

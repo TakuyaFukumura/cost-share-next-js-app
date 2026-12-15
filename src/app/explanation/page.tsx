@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
     title: '解説 | 家計負担割合計算アプリ',
-    description: '家計負担割合の計算方法や、家賃補助を受ける場合の考え方を説明します。',
+    description: '家計負担割合の計算方法や、家賃補助、家庭用Wi-Fiの選び方を説明します。',
 };
 
 const articles = [
@@ -16,6 +16,11 @@ const articles = [
         href: '/explanation/rent-subsidy',
         title: '家賃補助を受ける場合の考え方',
         description: '家賃補助を家計負担へどう反映するか、代表的な考え方を説明します。',
+    },
+    {
+        href: '/explanation/wifi',
+        title: '家庭用Wi-Fiの選び方と料金の目安',
+        description: '光回線・ホームルーター・モバイルWi-Fiの違いと、料金を比べるポイントを紹介します。',
     },
 ];
 
