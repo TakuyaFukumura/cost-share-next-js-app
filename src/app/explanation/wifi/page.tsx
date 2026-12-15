@@ -213,6 +213,93 @@ export default function WifiExplanationPage() {
             </section>
 
             <section className="mb-8">
+                <h2 className={sectionHeadingClass}>申し込みから開通までの流れ</h2>
+                <ol className="space-y-4">
+                    <li className="flex gap-4 rounded-xl border border-blue-200 bg-white p-4 dark:border-blue-900 dark:bg-gray-800">
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-700
+                            text-sm font-bold text-white dark:bg-blue-500 dark:text-gray-950">
+                            1
+                        </span>
+                        <div>
+                            <h3 className="mb-1 text-lg font-bold text-gray-900 dark:text-gray-100">
+                                建物の設備と工事条件を確認する
+                            </h3>
+                            <p className="leading-7 text-gray-700 dark:text-gray-300">
+                                管理会社や大家さんに、利用できる回線、部屋までの配線方式、すでに使える無料インターネットの有無を確認します。
+                                新たに配線を引く工事や壁への穴あけが必要な場合は、申し込み前に許可を取りましょう。
+                            </p>
+                        </div>
+                    </li>
+                    <li className="flex gap-4 rounded-xl border border-blue-200 bg-white p-4 dark:border-blue-900 dark:bg-gray-800">
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-700
+                            text-sm font-bold text-white dark:bg-blue-500 dark:text-gray-950">
+                            2
+                        </span>
+                        <div>
+                            <h3 className="mb-1 text-lg font-bold text-gray-900 dark:text-gray-100">
+                                住所・建物名で提供状況を調べる
+                            </h3>
+                            <p className="leading-7 text-gray-700 dark:text-gray-300">
+                                各社のエリア検索で住所だけでなく建物名も指定し、申し込めるプランを確認します。
+                                同じアパートでも部屋や設備によって、工事の要否・料金タイプ・利用開始までの手続きが異なることがあります。
+                            </p>
+                        </div>
+                    </li>
+                    <li className="flex gap-4 rounded-xl border border-blue-200 bg-white p-4 dark:border-blue-900 dark:bg-gray-800">
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-700
+                            text-sm font-bold text-white dark:bg-blue-500 dark:text-gray-950">
+                            3
+                        </span>
+                        <div>
+                            <h3 className="mb-1 text-lg font-bold text-gray-900 dark:text-gray-100">
+                                プランを選んで申し込む
+                            </h3>
+                            <p className="leading-7 text-gray-700 dark:text-gray-300">
+                                月額料金だけでなく、初期費用、工事費、ルーター代、割引の終了時期を確認して申し込みます。
+                                新規契約か他社からの乗り換えかを選び、案内に沿って契約者情報や支払い方法を登録します。
+                            </p>
+                        </div>
+                    </li>
+                    <li className="flex gap-4 rounded-xl border border-blue-200 bg-white p-4 dark:border-blue-900 dark:bg-gray-800">
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-700
+                            text-sm font-bold text-white dark:bg-blue-500 dark:text-gray-950">
+                            4
+                        </span>
+                        <div>
+                            <h3 className="mb-1 text-lg font-bold text-gray-900 dark:text-gray-100">
+                                開通工事または回線切替を行う
+                            </h3>
+                            <p className="leading-7 text-gray-700 dark:text-gray-300">
+                                工事が必要な場合は、事業者と工事日を調整し、案内に従って立ち会います。
+                                工事不要の転用・事業者変更などは、指定された切替日に回線が切り替わります。
+                                工事の有無や開通までの日数は、建物の設備や申し込み状況によって異なります。
+                            </p>
+                        </div>
+                    </li>
+                    <li className="flex gap-4 rounded-xl border border-blue-200 bg-white p-4 dark:border-blue-900 dark:bg-gray-800">
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blue-700
+                            text-sm font-bold text-white dark:bg-blue-500 dark:text-gray-950">
+                            5
+                        </span>
+                        <div>
+                            <h3 className="mb-1 text-lg font-bold text-gray-900 dark:text-gray-100">
+                                ルーターを接続して利用を開始する
+                            </h3>
+                            <p className="leading-7 text-gray-700 dark:text-gray-300">
+                                ONUなどの回線機器とWi-Fiルーターを接続し、説明書に沿って初期設定をします。
+                                スマートフォンやパソコンからインターネットにつながることを確認したら開通です。
+                            </p>
+                        </div>
+                    </li>
+                </ol>
+                <p className="mt-4 rounded-xl bg-amber-50 p-4 leading-7 text-gray-700 dark:bg-amber-950/40 dark:text-gray-300">
+                    <strong>乗り換え時の注意：</strong>
+                    現在の回線は、新しい回線の開通や切替が確認できてから解約手続きをすると、インターネットが使えない期間を避けやすくなります。
+                    解約が自動で行われるかどうかは、乗り換え方法と事業者に確認してください。
+                </p>
+            </section>
+
+            <section className="mb-8">
                 <h2 className={sectionHeadingClass}>公式料金・確認先</h2>
                 <ul className="list-disc space-y-2 pl-5 leading-7 text-gray-700 dark:text-gray-300">
                     <li>

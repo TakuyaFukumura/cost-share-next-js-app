@@ -45,6 +45,10 @@ describe('解説ページ', () => {
         expect(screen.getByRole('heading', {name: 'アパート向けWi-Fiの選び方と料金の目安'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: 'まずは3つの方式を比較'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: 'アパート向けの主要な光回線を比較'})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '申し込みから開通までの流れ'})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '開通工事または回線切替を行う'})).toBeInTheDocument();
+        expect(screen.getByText(/現在の回線は、新しい回線の開通や切替が確認できてから/))
+            .toBeInTheDocument();
         const comparisonTable = screen.getByRole('table', {name: 'アパート向けの主要な光回線の料金比較'});
         expect(within(comparisonTable).getByRole('row', {name: /ドコモ光 1ギガ タイプA/}))
             .toBeInTheDocument();
