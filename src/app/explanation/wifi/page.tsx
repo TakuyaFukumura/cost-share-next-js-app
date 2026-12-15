@@ -265,6 +265,45 @@ export default function WifiExplanationPage() {
             </section>
 
             <section className="mb-8 rounded-xl border border-blue-200 bg-blue-50 p-5 dark:border-blue-900 dark:bg-blue-950/40">
+                <h2 className={sectionHeadingClass}>そもそもIPv6接続とは？</h2>
+                <div className="space-y-4 text-gray-700 dark:text-gray-300">
+                    <div>
+                        <h3 className={subsectionHeadingClass}>IPv4の後継となる通信ルール</h3>
+                        <p className="leading-7">
+                            IPv6（Internet Protocol version 6）は、インターネット上の通信先を識別するIPアドレスの新しい規格です。
+                            従来のIPv4で使えるアドレスは約43億個ですが、IPv6では約3.4×10<sup>38</sup>個を使えます。
+                            Wi-Fiの規格や光回線の種類とは別のもので、IPv4も現在広く使われています。
+                        </p>
+                    </div>
+                    <div>
+                        <h3 className={subsectionHeadingClass}>IPv6とIPoEは別の用語</h3>
+                        <p className="leading-7">
+                            IPv4・IPv6は通信で使うIPの規格、IPoE・PPPoEはプロバイダーへ接続する方式です。
+                            家庭向けサービスで「IPv6接続」と案内されるものは、IPv6 IPoE接続に加え、
+                            IPv4 over IPv6で従来のIPv4サイトも利用できる構成がよくあります。
+                            対応方式や必要なルーターは事業者ごとに異なるため、契約前に確認しましょう。
+                        </p>
+                    </div>
+                    <div>
+                        <h3 className={subsectionHeadingClass}>IPv6にすると必ず速くなる？</h3>
+                        <p className="leading-7">
+                            IPv6というだけで通信が速くなるわけではありません。IPv6 IPoE方式は、PPPoE方式で混雑しやすい
+                            網終端装置を経由しない経路を使うため、混雑時間帯の速度低下を受けにくくなる場合があります。
+                            実際の速度は事業者や回線、アパートの配線設備、ルーターなどにも左右され、改善が保証されるものではありません。
+                        </p>
+                    </div>
+                </div>
+                <p className="mt-4 text-sm leading-6 text-gray-600 dark:text-gray-400">
+                    参考：
+                    <a className="ml-1 font-medium text-blue-700 underline underline-offset-4 dark:text-blue-300"
+                        href="https://business.ntt-east.co.jp/column/service/flets-hikari/ipv6_ipoe.html"
+                        target="_blank" rel="noreferrer">
+                        NTT東日本「IPoEとは？PPPoEやIPv6、IPv4との違い」
+                    </a>
+                </p>
+            </section>
+
+            <section className="mb-8 rounded-xl border border-blue-200 bg-blue-50 p-5 dark:border-blue-900 dark:bg-blue-950/40">
                 <h2 className={sectionHeadingClass}>
                     選ぶ前に確認すること
                 </h2>

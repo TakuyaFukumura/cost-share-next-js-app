@@ -49,6 +49,11 @@ describe('解説ページ', () => {
         expect(screen.getByText('契約期間と初期費用')).toBeInTheDocument();
         expect(screen.getByText('Wi-Fiルーターを自分で購入する場合の目安')).toBeInTheDocument();
         expect(screen.getByText(/約20～54カ月/)).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: 'そもそもIPv6接続とは？'})).toBeInTheDocument();
+        expect(screen.getByText(/IPv4・IPv6は通信で使うIPの規格、IPoE・PPPoEはプロバイダーへ接続する方式/))
+            .toBeInTheDocument();
+        expect(screen.getByRole('link', {name: 'NTT東日本「IPoEとは？PPPoEやIPv6、IPv4との違い」'}))
+            .toHaveAttribute('href', 'https://business.ntt-east.co.jp/column/service/flets-hikari/ipv6_ipoe.html');
         expect(screen.getByText('IPv6接続オプションが必要かの判断ポイント')).toBeInTheDocument();
         expect(screen.getByText(/IPv6 IPoE方式への変更で改善する可能性があります/))
             .toBeInTheDocument();
