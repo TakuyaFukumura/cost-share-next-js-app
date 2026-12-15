@@ -1,6 +1,11 @@
 import type {Metadata} from 'next';
 import ExplanationArticle from '../components/ExplanationArticle';
 
+const sectionHeadingClass = 'mb-4 rounded-r-lg border-l-4 border-blue-600 bg-blue-50 px-4 py-3 text-xl ' +
+    'font-bold text-blue-950 dark:border-blue-400 dark:bg-blue-950/50 dark:text-blue-100';
+const subsectionHeadingClass = 'mb-3 border-b-2 border-blue-200 pb-2 text-lg font-bold text-blue-900 ' +
+    'dark:border-blue-800 dark:text-blue-200';
+
 export const metadata: Metadata = {
     title: 'アパート向けWi-Fiの選び方と料金の目安 | 家計負担割合計算アプリ',
     description: 'アパートで使える光回線・ホームルーター・モバイルWi-Fiの選び方と料金を解説します。',
@@ -16,7 +21,7 @@ export default function WifiExplanationPage() {
             </p>
 
             <section className="mb-8">
-                <h2 className="mb-3 text-xl font-bold text-gray-900 dark:text-gray-100">
+                <h2 className={sectionHeadingClass}>
                     まずは3つの方式を比較
                 </h2>
                 <div className="overflow-x-auto">
@@ -54,7 +59,7 @@ export default function WifiExplanationPage() {
             </section>
 
             <section className="mb-8">
-                <h2 className="mb-3 text-xl font-bold text-gray-900 dark:text-gray-100">
+                <h2 className={sectionHeadingClass}>
                     料金の目安と公式プランの例
                 </h2>
                 <p className="mb-4 leading-7 text-gray-700 dark:text-gray-300">
@@ -99,7 +104,7 @@ export default function WifiExplanationPage() {
                     全国の平均価格ではなく、プランやキャンペーンによって変わる参考価格としてご覧ください。
                 </p>
                 <section className="mt-8">
-                    <h3 className="mb-3 text-lg font-bold text-gray-900 dark:text-gray-100">
+                    <h3 className={subsectionHeadingClass}>
                         アパート向けの主要な光回線を比較
                     </h3>
                     <p className="mb-4 leading-7 text-gray-700 dark:text-gray-300">
@@ -178,7 +183,7 @@ export default function WifiExplanationPage() {
             </section>
 
             <section className="mb-8 rounded-xl border border-blue-200 bg-blue-50 p-5 dark:border-blue-900 dark:bg-blue-950/40">
-                <h2 className="mb-3 text-xl font-bold text-gray-900 dark:text-gray-100">
+                <h2 className={sectionHeadingClass}>
                     選ぶ前に確認すること
                 </h2>
                 <ol className="list-decimal space-y-3 pl-6 leading-7 text-gray-700 dark:text-gray-300">
@@ -208,7 +213,7 @@ export default function WifiExplanationPage() {
             </section>
 
             <section className="mb-8">
-                <h2 className="mb-3 text-xl font-bold text-gray-900 dark:text-gray-100">公式料金・確認先</h2>
+                <h2 className={sectionHeadingClass}>公式料金・確認先</h2>
                 <ul className="list-disc space-y-2 pl-5 leading-7 text-gray-700 dark:text-gray-300">
                     <li>
                         <a className="text-blue-700 underline underline-offset-4 dark:text-blue-300"
