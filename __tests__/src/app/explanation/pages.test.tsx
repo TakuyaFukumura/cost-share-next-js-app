@@ -47,6 +47,8 @@ describe('解説ページ', () => {
         expect(screen.getByRole('heading', {name: 'アパート向けの主要な光回線を比較'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: 'enひかりの詳細'})).toBeInTheDocument();
         expect(screen.getByText('契約期間と初期費用')).toBeInTheDocument();
+        expect(screen.getByText('Wi-Fiルーターを自分で購入する場合の目安')).toBeInTheDocument();
+        expect(screen.getByText(/約20～54カ月/)).toBeInTheDocument();
         expect(screen.getByText('IPv6接続オプションが必要かの判断ポイント')).toBeInTheDocument();
         expect(screen.getByText(/IPv6 IPoE方式への変更で改善する可能性があります/))
             .toBeInTheDocument();
@@ -71,6 +73,8 @@ describe('解説ページ', () => {
             .toHaveAttribute('href', 'https://network.mobile.rakuten.co.jp/hikari/fee/pricelist/');
         expect(screen.getByRole('link', {name: 'enひかり 公式サイト・料金'}))
             .toHaveAttribute('href', 'https://enhikari.jp/');
+        expect(screen.getByRole('link', {name: '価格.com Wi-Fi 6ルーターの販売価格例'}))
+            .toHaveAttribute('href', 'https://kakaku.com/pc/wireless-router/ranking_0077/spec=106-1/');
         expect(screen.getByRole('link', {name: '解説一覧に戻る'}))
             .toHaveAttribute('href', '/explanation');
     });

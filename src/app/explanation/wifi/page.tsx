@@ -201,6 +201,17 @@ export default function WifiExplanationPage() {
                             </div>
                             <div>
                                 <dt className="font-bold text-gray-900 dark:text-gray-100">
+                                    Wi-Fiルーターを自分で購入する場合の目安
+                                </dt>
+                                <dd className="mt-1 leading-7">
+                                    2026年12月の販売価格例では、一般的なWi-Fi 6対応ルーターはおよそ6,500～17,700円です。
+                                    月額330円のレンタル料だけと比べると、購入費用を回収する目安は約20～54カ月です。
+                                    ただし、価格や必要な性能は変わり、IPv6接続オプションの月額料金は別途かかります。
+                                    購入前に、契約する接続方式に対応している機種か、電話サービスなどのためにホームゲートウェイが別途必要かを確認しましょう。
+                                </dd>
+                            </div>
+                            <div>
+                                <dt className="font-bold text-gray-900 dark:text-gray-100">
                                     IPv6接続オプションが必要かの判断ポイント
                                 </dt>
                                 <dd className="mt-1">
@@ -407,6 +418,13 @@ export default function WifiExplanationPage() {
                         <a className="text-blue-700 underline underline-offset-4 dark:text-blue-300"
                             href="https://enhikari.jp/" target="_blank" rel="noreferrer">
                             enひかり 公式サイト・料金
+                        </a>
+                    </li>
+                    <li>
+                        <a className="text-blue-700 underline underline-offset-4 dark:text-blue-300"
+                            href="https://kakaku.com/pc/wireless-router/ranking_0077/spec=106-1/"
+                            target="_blank" rel="noreferrer">
+                            価格.com Wi-Fi 6ルーターの販売価格例
                         </a>
                     </li>
                     <li>
