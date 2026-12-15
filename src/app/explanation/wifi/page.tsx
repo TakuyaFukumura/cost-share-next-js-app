@@ -170,6 +170,52 @@ export default function WifiExplanationPage() {
                             </tbody>
                         </table>
                     </div>
+                    <section className="mt-6 rounded-xl border border-blue-200 bg-blue-50/70 p-5
+                        dark:border-blue-900 dark:bg-blue-950/30">
+                        <h4 className={subsectionHeadingClass}>enひかりの詳細</h4>
+                        <dl className="space-y-4 text-gray-700 dark:text-gray-300">
+                            <div>
+                                <dt className="font-bold text-gray-900 dark:text-gray-100">回線と基本料金</dt>
+                                <dd className="mt-1 leading-7">
+                                    NTT東日本・西日本の回線を使う光コラボで、プロバイダ料金込みです。
+                                    マンションタイプは月額3,520円（税込）。ただし、NTT東日本エリアで4世帯未満、
+                                    NTT西日本エリアで6世帯未満の建物などは、戸建て向け料金（月額4,620円）となる場合があります。
+                                    申し込み前に建物の契約タイプを確認してください。
+                                </dd>
+                            </div>
+                            <div>
+                                <dt className="font-bold text-gray-900 dark:text-gray-100">契約期間と初期費用</dt>
+                                <dd className="mt-1 leading-7">
+                                    最低利用期間と解約手数料はありません。契約事務手数料は新規契約で3,300円、
+                                    転用・事業者変更で2,200円（税込）です。新規工事費は設備状況によって異なり、
+                                    公式サイトでは工事費無料キャンペーンが案内されています。キャンペーンの条件や実施状況は申し込み時にご確認ください。
+                                </dd>
+                            </div>
+                            <div>
+                                <dt className="font-bold text-gray-900 dark:text-gray-100">IPv6接続とWi-Fi機器</dt>
+                                <dd className="mt-1 leading-7">
+                                    v6プラス、transix、XpassなどのIPv6接続オプションは月額198円（税込）のものがあります。
+                                    利用には対応ルーター等が必要です。無線LAN機能付きホームゲートウェイのレンタルは月額330円（税込）で、
+                                    ONU・VDSLモデムのレンタルは無料です。自分で対応ルーターを用意する場合と、レンタルする場合の合計額を比べましょう。
+                                </dd>
+                            </div>
+                            <div>
+                                <dt className="font-bold text-gray-900 dark:text-gray-100">スマートフォンとの割引</dt>
+                                <dd className="mt-1 leading-7">
+                                    UQ mobile・ahamo・povoの対象利用者は、条件を満たして申請するとenひかりの月額料金から110円（税込）割引になる
+                                    「勝手に割り」があります。スマートフォン側の料金が割引される制度ではなく、対象サービスの契約確認など条件があります。
+                                </dd>
+                            </div>
+                        </dl>
+                        <p className="mt-4 text-sm leading-6 text-gray-600 dark:text-gray-400">
+                            料金・キャンペーンは変更されることがあります。最新条件は
+                            <a className="ml-1 font-medium text-blue-700 underline underline-offset-4 dark:text-blue-300"
+                                href="https://enhikari.jp/" target="_blank" rel="noreferrer">
+                                enひかり公式サイト
+                            </a>
+                            でご確認ください。
+                        </p>
+                    </section>
                     <p className="mt-4 leading-7 text-gray-700 dark:text-gray-300">
                         光コラボ（ドコモ光・SoftBank 光＋・楽天ひかりなど）はNTT東日本・西日本の回線設備を利用するサービスです。
                         アパートでは同じ建物でも部屋までの配線が光ファイバー・LAN・電話線（VDSL）などで異なり、最大速度に影響します。
