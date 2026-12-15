@@ -50,6 +50,8 @@ describe('解説ページ', () => {
             .toBeInTheDocument();
         expect(within(comparisonTable).getByRole('row', {name: /auひかり 1ギガ/}))
             .toBeInTheDocument();
+        expect(within(comparisonTable).getByRole('row', {name: /enひかり/}))
+            .toHaveTextContent('3,520円');
         expect(within(comparisonTable).getByRole('row', {name: /NURO 光 2.5ギガ/}))
             .toBeInTheDocument();
         expect(screen.getByText('通常 5,280円', {exact: false})).toBeInTheDocument();
@@ -57,6 +59,8 @@ describe('解説ページ', () => {
             .toHaveAttribute('href', 'https://www.docomo.ne.jp/internet/hikari/charge/');
         expect(screen.getByRole('link', {name: '楽天ひかり 料金表'}))
             .toHaveAttribute('href', 'https://network.mobile.rakuten.co.jp/hikari/fee/pricelist/');
+        expect(screen.getByRole('link', {name: 'enひかり 公式サイト・料金'}))
+            .toHaveAttribute('href', 'https://enhikari.jp/');
         expect(screen.getByRole('link', {name: '解説一覧に戻る'}))
             .toHaveAttribute('href', '/explanation');
     });

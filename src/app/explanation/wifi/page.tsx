@@ -103,7 +103,7 @@ export default function WifiExplanationPage() {
                         アパート向けの主要な光回線を比較
                     </h3>
                     <p className="mb-4 leading-7 text-gray-700 dark:text-gray-300">
-                        2026年12月15日時点の公式サイトに掲載された、アパート・マンション向けの税込通常月額料金です。
+                        2026年12月16日時点の公式サイトに掲載された、アパート・マンション向けの税込通常月額料金です。
                         工事費・初期費用・オプション・スマートフォンとのセット割や期間限定キャンペーンは含めていません。
                         auひかりは2027年1月に料金改定が予定されています。
                     </p>
@@ -145,6 +145,14 @@ export default function WifiExplanationPage() {
                                     <td className="px-3 py-3 text-right">4,180円</td>
                                     <td className="px-3 py-3">
                                         フレッツ光系。楽天モバイルとのポイント特典は条件やエントリー方法を確認。
+                                    </td>
+                                </tr>
+                                <tr className="border-b border-gray-100 dark:border-gray-700">
+                                    <th scope="row" className="px-3 py-3 font-semibold">enひかり</th>
+                                    <td className="px-3 py-3 text-right">3,520円</td>
+                                    <td className="px-3 py-3">
+                                        NTT回線。契約期間の縛り・解約手数料なし。IPv6接続やWi-Fiルーターは別料金。
+                                        東日本は4世帯未満、西日本は6世帯未満の建物などでは戸建て料金になる場合があります。
                                     </td>
                                 </tr>
                                 <tr>
@@ -230,6 +238,12 @@ export default function WifiExplanationPage() {
                         <a className="text-blue-700 underline underline-offset-4 dark:text-blue-300"
                             href="https://network.mobile.rakuten.co.jp/hikari/fee/pricelist/" target="_blank" rel="noreferrer">
                             楽天ひかり 料金表
+                        </a>
+                    </li>
+                    <li>
+                        <a className="text-blue-700 underline underline-offset-4 dark:text-blue-300"
+                            href="https://enhikari.jp/" target="_blank" rel="noreferrer">
+                            enひかり 公式サイト・料金
                         </a>
                     </li>
                     <li>
