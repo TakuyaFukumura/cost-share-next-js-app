@@ -1,4 +1,4 @@
-import {render, screen} from '@testing-library/react';
+import {render, screen, within} from '@testing-library/react';
 import '@testing-library/jest-dom';
 import ExplanationIndexPage from '@/app/explanation/page';
 import CalculationExplanationPage from '@/app/explanation/calculation/page';
@@ -14,7 +14,7 @@ describe('解説ページ', () => {
             .toHaveAttribute('href', '/explanation/calculation');
         expect(screen.getByRole('link', {name: /家賃補助を受ける場合の考え方/}))
             .toHaveAttribute('href', '/explanation/rent-subsidy');
-        expect(screen.getByRole('link', {name: /家庭用Wi-Fiの選び方と料金の目安/}))
+        expect(screen.getByRole('link', {name: /アパート向けWi-Fiの選び方と料金の目安/}))
             .toHaveAttribute('href', '/explanation/wifi');
         expect(screen.getByRole('link', {name: '家計負担割合の計算に戻る'})).toHaveAttribute('href', '/');
     });
@@ -39,14 +39,24 @@ describe('解説ページ', () => {
             .toHaveAttribute('href', '/explanation');
     });
 
-    it('家庭用Wi-Fiの記事で選び方、料金例、公式情報へのリンクを表示する', () => {
+    it('アパート向けWi-Fiの記事で選び方、料金例、公式情報へのリンクを表示する', () => {
         render(<WifiExplanationPage/>);
 
-        expect(screen.getByRole('heading', {name: '家庭用Wi-Fiの選び方と料金の目安'})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: 'アパート向けWi-Fiの選び方と料金の目安'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: 'まずは3つの方式を比較'})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: 'アパート向けの主要な光回線を比較'})).toBeInTheDocument();
+        const comparisonTable = screen.getByRole('table', {name: 'アパート向けの主要な光回線の料金比較'});
+        expect(within(comparisonTable).getByRole('row', {name: /ドコモ光 1ギガ タイプA/}))
+            .toBeInTheDocument();
+        expect(within(comparisonTable).getByRole('row', {name: /auひかり 1ギガ/}))
+            .toBeInTheDocument();
+        expect(within(comparisonTable).getByRole('row', {name: /NURO 光 2.5ギガ/}))
+            .toBeInTheDocument();
         expect(screen.getByText('通常 5,280円', {exact: false})).toBeInTheDocument();
         expect(screen.getByRole('link', {name: 'ドコモ光 料金プラン'}))
             .toHaveAttribute('href', 'https://www.docomo.ne.jp/internet/hikari/charge/');
+        expect(screen.getByRole('link', {name: '楽天ひかり 料金表'}))
+            .toHaveAttribute('href', 'https://network.mobile.rakuten.co.jp/hikari/fee/pricelist/');
         expect(screen.getByRole('link', {name: '解説一覧に戻る'}))
             .toHaveAttribute('href', '/explanation');
     });

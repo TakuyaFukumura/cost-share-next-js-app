@@ -19,8 +19,8 @@ const articles = [
     },
     {
         href: '/explanation/wifi',
-        title: '家庭用Wi-Fiの選び方と料金の目安',
-        description: '光回線・ホームルーター・モバイルWi-Fiの違いと、料金を比べるポイントを紹介します。',
+        title: 'アパート向けWi-Fiの選び方と料金の目安',
+        description: 'アパートで使える光回線・ホームルーター・モバイルWi-Fiと、料金の比べ方を紹介します。',
     },
 ];
 

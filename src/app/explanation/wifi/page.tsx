@@ -2,16 +2,16 @@ import type {Metadata} from 'next';
 import ExplanationArticle from '../components/ExplanationArticle';
 
 export const metadata: Metadata = {
-    title: '家庭用Wi-Fiの選び方と料金の目安 | 家計負担割合計算アプリ',
-    description: '光回線・ホームルーター・モバイルWi-Fiの違いと、料金を比べるポイントを解説します。',
+    title: 'アパート向けWi-Fiの選び方と料金の目安 | 家計負担割合計算アプリ',
+    description: 'アパートで使える光回線・ホームルーター・モバイルWi-Fiの選び方と料金を解説します。',
 };
 
 export default function WifiExplanationPage() {
     return (
-        <ExplanationArticle title="家庭用Wi-Fiの選び方と料金の目安">
+        <ExplanationArticle title="アパート向けWi-Fiの選び方と料金の目安">
             <p className="mb-8 leading-7 text-gray-700 dark:text-gray-300">
-                家庭でインターネットを使う方法は、光回線だけではありません。
-                住まいの設備や使う場所、通信量に合わせて選ぶと、使いやすさと毎月の費用のバランスを取りやすくなります。
+                アパートでは、建物にどの回線設備が導入されているか、部屋までどの方式で配線されているかによって、
+                選べるサービスや実際の通信速度が変わります。工事の可否も含めて確認し、使い方と毎月の費用に合う方法を選びましょう。
                 なお、Wi-Fiは端末を無線でつなぐ仕組みの名前で、インターネット回線そのものとは別です。
             </p>
 
@@ -31,18 +31,18 @@ export default function WifiExplanationPage() {
                         <tbody>
                             <tr className="border-b border-gray-100 dark:border-gray-700">
                                 <th scope="row" className="px-3 py-3 font-semibold">光回線</th>
-                                <td className="px-3 py-3">自宅で仕事や動画視聴をする、複数人で安定して使いたい</td>
-                                <td className="px-3 py-3">提供エリア、建物の設備、開通工事、工事費、ルーター代</td>
+                                <td className="px-3 py-3">部屋に光配線があり、安定した速度を重視したい</td>
+                                <td className="px-3 py-3">建物の導入状況、部屋までの配線方式、工事許可</td>
                             </tr>
                             <tr className="border-b border-gray-100 dark:border-gray-700">
                                 <th scope="row" className="px-3 py-3 font-semibold">ホームルーター</th>
-                                <td className="px-3 py-3">工事を避けたい、引っ越しやすさを重視したい</td>
-                                <td className="px-3 py-3">住所での電波状況、登録住所の制限、端末代、混雑時の速度</td>
+                                <td className="px-3 py-3">回線工事ができない、または工事を避けたい</td>
+                                <td className="px-3 py-3">部屋の電波状況、登録住所の制限、端末代</td>
                             </tr>
                             <tr>
                                 <th scope="row" className="px-3 py-3 font-semibold">モバイルWi-Fi</th>
-                                <td className="px-3 py-3">外出先でも使いたい、短期利用や持ち運びを重視したい</td>
-                                <td className="px-3 py-3">月間データ容量、電池、対応エリア、端末代、速度制限</td>
+                                <td className="px-3 py-3">外出先にも持ち運びたい、短期利用したい</td>
+                                <td className="px-3 py-3">月間データ容量、電池、部屋の電波、速度制限</td>
                             </tr>
                         </tbody>
                     </table>
@@ -73,8 +73,8 @@ export default function WifiExplanationPage() {
                         <tbody>
                             <tr className="border-b border-gray-100 dark:border-gray-700">
                                 <th scope="row" className="px-3 py-3 font-semibold">光回線：ドコモ光 1ギガ タイプA</th>
-                                <td className="px-3 py-3 text-right">マンション 4,400円<br/>戸建て 5,720円</td>
-                                <td className="px-3 py-3">2年定期契約の料金。工事費や契約条件は別途確認</td>
+                                <td className="px-3 py-3 text-right">アパート 4,400円</td>
+                                <td className="px-3 py-3">2年定期契約の例。建物の設備や工事条件を別途確認</td>
                             </tr>
                             <tr className="border-b border-gray-100 dark:border-gray-700">
                                 <th scope="row" className="px-3 py-3 font-semibold">ホームルーター：home 5G</th>
@@ -95,10 +95,74 @@ export default function WifiExplanationPage() {
                     </table>
                 </div>
                 <p className="mt-4 leading-7 text-gray-700 dark:text-gray-300">
-                    これらの公式料金例を並べると、集合住宅の光回線は4,000円台、戸建ての光回線は5,000円台後半、
-                    ホームルーターやモバイルWi-Fiは5,000円前後がひとつの目安です。全国の平均価格ではなく、
-                    プランやキャンペーンによって変わる参考価格としてご覧ください。
+                    これらの公式料金例では、アパート向け光回線は月4,000円台、ホームルーターやモバイルWi-Fiは月5,000円前後がひとつの目安です。
+                    全国の平均価格ではなく、プランやキャンペーンによって変わる参考価格としてご覧ください。
                 </p>
+                <section className="mt-8">
+                    <h3 className="mb-3 text-lg font-bold text-gray-900 dark:text-gray-100">
+                        アパート向けの主要な光回線を比較
+                    </h3>
+                    <p className="mb-4 leading-7 text-gray-700 dark:text-gray-300">
+                        2026年12月15日時点の公式サイトに掲載された、アパート・マンション向けの税込通常月額料金です。
+                        工事費・初期費用・オプション・スマートフォンとのセット割や期間限定キャンペーンは含めていません。
+                        auひかりは2027年1月に料金改定が予定されています。
+                    </p>
+                    <div className="overflow-x-auto">
+                        <table className="w-full min-w-[46rem] text-left text-sm text-gray-700 dark:text-gray-300">
+                            <caption className="sr-only">アパート向けの主要な光回線の料金比較</caption>
+                            <thead>
+                                <tr className="border-b border-gray-200 dark:border-gray-700">
+                                    <th className="px-3 py-2 font-semibold">サービス</th>
+                                    <th className="px-3 py-2 text-right font-semibold">アパートの月額例</th>
+                                    <th className="px-3 py-2 font-semibold">比較ポイント</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr className="border-b border-gray-100 dark:border-gray-700">
+                                    <th scope="row" className="px-3 py-3 font-semibold">ドコモ光 1ギガ タイプA</th>
+                                    <td className="px-3 py-3 text-right">4,400円</td>
+                                    <td className="px-3 py-3">
+                                        NTT回線。ドコモの対象スマートフォンがあればセット割を確認。
+                                    </td>
+                                </tr>
+                                <tr className="border-b border-gray-100 dark:border-gray-700">
+                                    <th scope="row" className="px-3 py-3 font-semibold">SoftBank 光＋ 1ギガ</th>
+                                    <td className="px-3 py-3 text-right">4,510円</td>
+                                    <td className="px-3 py-3">
+                                        NTT回線・2年自動更新プランの例。SoftBank・Y!mobileのセット割は対象プランや指定オプションを確認。
+                                    </td>
+                                </tr>
+                                <tr className="border-b border-gray-100 dark:border-gray-700">
+                                    <th scope="row" className="px-3 py-3 font-semibold">auひかり 1ギガ</th>
+                                    <td className="px-3 py-3 text-right">4,455円<br/>1月から4,785円</td>
+                                    <td className="px-3 py-3">
+                                        ネットのみの料金例。建物の設備・地域でプランが異なります。
+                                        スマートバリューには電話サービス等の条件あり。
+                                    </td>
+                                </tr>
+                                <tr className="border-b border-gray-100 dark:border-gray-700">
+                                    <th scope="row" className="px-3 py-3 font-semibold">楽天ひかり</th>
+                                    <td className="px-3 py-3 text-right">4,180円</td>
+                                    <td className="px-3 py-3">
+                                        フレッツ光系。楽天モバイルとのポイント特典は条件やエントリー方法を確認。
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" className="px-3 py-3 font-semibold">NURO 光 2.5ギガ</th>
+                                    <td className="px-3 py-3 text-right">4,730円（M）<br/>5,720円（H）</td>
+                                    <td className="px-3 py-3">
+                                        最大2.5Gbpsのプラン。40戸以上はM、39戸以下はHなど建物情報で決まり、提供エリアも限られます。
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p className="mt-4 leading-7 text-gray-700 dark:text-gray-300">
+                        光コラボ（ドコモ光・SoftBank 光＋・楽天ひかりなど）はNTT東日本・西日本の回線設備を利用するサービスです。
+                        アパートでは同じ建物でも部屋までの配線が光ファイバー・LAN・電話線（VDSL）などで異なり、最大速度に影響します。
+                        管理会社に導入済み設備と工事可否を確認し、住所だけでなく建物名まで入力して提供状況を調べましょう。
+                    </p>
+                </section>
                 <p className="mt-4 leading-7 text-gray-700 dark:text-gray-300">
                     月額料金だけでなく、初期費用・工事費・端末代・必須オプション・割引終了後の料金を含めて比べましょう。
                     「実質無料」の端末や工事費は、一定期間使うことが条件の場合があります。途中で解約したときに残額が請求されるかも確認してください。
@@ -111,13 +175,18 @@ export default function WifiExplanationPage() {
                 </h2>
                 <ol className="list-decimal space-y-3 pl-6 leading-7 text-gray-700 dark:text-gray-300">
                     <li>
-                        <strong>使う住所で利用できるか：</strong>
-                        光回線は建物への導入状況、ホームルーターやモバイルWi-Fiは提供エリアと室内の電波状況を確認します。
+                        <strong>建物の設備と工事可否：</strong>
+                        管理会社に回線導入状況や部屋までの配線方式を聞き、外壁工事・室内工事が必要な場合は許可を確認します。
                     </li>
                     <li>
                         <strong>使い方に合うか：</strong>
                         オンライン会議、複数台の同時接続、大容量の動画やゲームを使うなら、通信の安定性やデータ容量を重視します。
                         外でも使うなら持ち運びできる端末が便利です。
+                    </li>
+                    <li>
+                        <strong>部屋で電波が届くか：</strong>
+                        ホームルーターやモバイルWi-Fiは、建物の構造や設置場所によって電波が弱くなることがあります。
+                        可能であれば、利用場所での電波状況を確認します。
                     </li>
                     <li>
                         <strong>契約期間全体でいくらか：</strong>
@@ -137,6 +206,42 @@ export default function WifiExplanationPage() {
                         <a className="text-blue-700 underline underline-offset-4 dark:text-blue-300"
                             href="https://www.docomo.ne.jp/internet/hikari/charge/" target="_blank" rel="noreferrer">
                             ドコモ光 料金プラン
+                        </a>
+                    </li>
+                    <li>
+                        <a className="text-blue-700 underline underline-offset-4 dark:text-blue-300"
+                            href="https://www.softbank.jp/internet/sbhikari/price/" target="_blank" rel="noreferrer">
+                            SoftBank 光＋ 料金
+                        </a>
+                    </li>
+                    <li>
+                        <a className="text-blue-700 underline underline-offset-4 dark:text-blue-300"
+                            href="https://www.au.com/internet/auhikari_1g/charge/" target="_blank" rel="noreferrer">
+                            auひかり ホーム1ギガ 料金
+                        </a>
+                    </li>
+                    <li>
+                        <a className="text-blue-700 underline underline-offset-4 dark:text-blue-300"
+                            href="https://www.au.com/internet/mansion/mansion-giga/charge/" target="_blank" rel="noreferrer">
+                            auひかり マンション 料金
+                        </a>
+                    </li>
+                    <li>
+                        <a className="text-blue-700 underline underline-offset-4 dark:text-blue-300"
+                            href="https://network.mobile.rakuten.co.jp/hikari/fee/pricelist/" target="_blank" rel="noreferrer">
+                            楽天ひかり 料金表
+                        </a>
+                    </li>
+                    <li>
+                        <a className="text-blue-700 underline underline-offset-4 dark:text-blue-300"
+                            href="https://www.nuro.jp/hikari/house/price/" target="_blank" rel="noreferrer">
+                            NURO 光 戸建ての料金
+                        </a>
+                    </li>
+                    <li>
+                        <a className="text-blue-700 underline underline-offset-4 dark:text-blue-300"
+                            href="https://www.nuro.jp/hikari/mansion/price/" target="_blank" rel="noreferrer">
+                            NURO 光 マンションの料金
                         </a>
                     </li>
                     <li>
