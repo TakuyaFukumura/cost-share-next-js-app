@@ -20,6 +20,7 @@ export default function ElectricityExplanationPage() {
                 </h2>
                 <div className="overflow-x-auto">
                     <table className="w-full min-w-[34rem] text-left text-sm text-gray-700 dark:text-gray-300">
+                        <caption className="sr-only">電気料金の主な内訳</caption>
                         <thead>
                             <tr className="border-b border-gray-200 dark:border-gray-700">
                                 <th className="px-3 py-2 font-semibold">項目</th>
@@ -74,6 +75,111 @@ export default function ElectricityExplanationPage() {
                         表示された単価だけでなく、契約期間全体で支払う金額を比べましょう。
                     </li>
                 </ul>
+            </section>
+
+            <section className="mb-8">
+                <h2 className="mb-3 text-xl font-bold text-gray-900 dark:text-gray-100">
+                    東京都の主な電力プランを比べる例
+                </h2>
+                <p className="mb-4 leading-7 text-gray-700 dark:text-gray-300">
+                    2026年12月17日に確認した各社の公式料金表をもとに、30A・月260kWhで比較します。
+                    下表の金額は税込の基本料金と電力量料金の合計で、燃料費調整額、再生可能エネルギー発電促進賦課金、
+                    セット割引・ポイント還元は含みません。実際の請求額や順位とは異なる場合があります。
+                </p>
+                <div className="overflow-x-auto">
+                    <table className="w-full min-w-[64rem] text-left text-sm text-gray-700 dark:text-gray-300">
+                        <caption className="sr-only">
+                            東京都の一般家庭向け電力プランを30A・月260kWhで比較
+                        </caption>
+                        <thead>
+                            <tr className="border-b border-gray-200 dark:border-gray-700">
+                                <th className="px-3 py-2 font-semibold">プラン</th>
+                                <th className="px-3 py-2 text-right font-semibold">30A基本料金</th>
+                                <th className="px-3 py-2 font-semibold">電力量料金単価（第1 / 第2 / 第3段階）</th>
+                                <th className="px-3 py-2 text-right font-semibold">260kWhの比較額</th>
+                                <th className="px-3 py-2 font-semibold">特徴・確認点</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr className="border-b border-gray-100 dark:border-gray-700">
+                                <th scope="row" className="px-3 py-3 font-semibold">
+                                    <a
+                                        href="https://www.tepco.co.jp/ep/private/plan/old01.html"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="text-blue-700 underline underline-offset-4 dark:text-blue-300"
+                                    >
+                                        東京電力EP 従量電灯B
+                                    </a>
+                                </th>
+                                <td className="px-3 py-3 text-right">1,176.18円</td>
+                                <td className="px-3 py-3">29.85 / 36.45 / 40.54円/kWh</td>
+                                <td className="px-3 py-3 text-right">約9,861円</td>
+                                <td className="px-3 py-3">地域の基準として比べやすい従来型の段階料金です。</td>
+                            </tr>
+                            <tr className="border-b border-gray-100 dark:border-gray-700">
+                                <th scope="row" className="px-3 py-3 font-semibold">
+                                    <a
+                                        href="https://home.tokyo-gas.co.jp/gas_power/plan/power/menu_basic.html"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="text-blue-700 underline underline-offset-4 dark:text-blue-300"
+                                    >
+                                        東京ガス 基本プラン
+                                    </a>
+                                </th>
+                                <td className="px-3 py-3 text-right">1,176.15円</td>
+                                <td className="px-3 py-3">29.75 / 35.74 / 39.55円/kWh</td>
+                                <td className="px-3 py-3 text-right">約9,750円</td>
+                                <td className="px-3 py-3">
+                                    条件を満たせば都市ガスとのセット割が適用されます。燃料費調整額に上限はありません。
+                                </td>
+                            </tr>
+                            <tr className="border-b border-gray-100 dark:border-gray-700">
+                                <th scope="row" className="px-3 py-3 font-semibold">
+                                    <a
+                                        href="https://www.cdedirect.co.jp/plan/denki/basic_denki/"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="text-blue-700 underline underline-offset-4 dark:text-blue-300"
+                                    >
+                                        CDエナジー ベーシックでんきB
+                                    </a>
+                                </th>
+                                <td className="px-3 py-3 text-right">1,069.14円</td>
+                                <td className="px-3 py-3">29.90 / 35.59 / 36.50円/kWh</td>
+                                <td className="px-3 py-3 text-right">約9,640円</td>
+                                <td className="px-3 py-3">
+                                    301kWh以上の段階単価が異なります。燃料費調整額に上限はありません。
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" className="px-3 py-3 font-semibold">
+                                    <a
+                                        href="https://looop-denki.com/pr/smarttimeone/"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="text-blue-700 underline underline-offset-4 dark:text-blue-300"
+                                    >
+                                        Looopでんき スマートタイムONE
+                                    </a>
+                                </th>
+                                <td className="px-3 py-3 text-right">固定基本料金なし・制度対応費あり</td>
+                                <td className="px-3 py-3">市場価格に連動し、30分ごとに変動</td>
+                                <td className="px-3 py-3 text-right">一律試算なし</td>
+                                <td className="px-3 py-3">
+                                    安い時間帯へ使用を移せる人向けです。市場価格の変動を受けるため、使用時間ごとの試算が必要です。
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p className="mt-4 leading-7 text-gray-700 dark:text-gray-300">
+                    260kWhの比較額は、120kWhまでの単価と残り140kWhの単価に基本料金を加えて算出し、1円未満を四捨五入しています。
+                    使用量に応じて段階単価が変わり、燃料費調整額や割引の条件も異なるため、この金額だけで最終的な安さは判断できません。
+                    東京電力EPとCDエナジーは2026年11月1日以降、東京ガスは2026年12月1日以降の料金表を使っています。
+                    契約前に各社の最新料金表と自宅の使用実績で再試算してください。
+                </p>
             </section>
 
             <section className="mb-8 rounded-xl bg-amber-50 p-5 dark:bg-amber-950/40">
