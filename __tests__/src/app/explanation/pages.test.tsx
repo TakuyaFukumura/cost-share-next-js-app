@@ -6,6 +6,7 @@ import ElectricityExplanationPage from '@/app/explanation/electricity/page';
 import GasExplanationPage from '@/app/explanation/gas/page';
 import RentSubsidyExplanationPage from '@/app/explanation/rent-subsidy/page';
 import WifiExplanationPage from '@/app/explanation/wifi/page';
+import WaterExplanationPage from '@/app/explanation/water/page';
 
 describe('解説ページ', () => {
     it('解説一覧に各記事へのカードリンクと計算ページへのリンクを表示する', () => {
@@ -22,6 +23,8 @@ describe('解説ページ', () => {
             .toHaveAttribute('href', '/explanation/electricity');
         expect(screen.getByRole('link', {name: /ガス料金の内訳とガスプランの比べ方/}))
             .toHaveAttribute('href', '/explanation/gas');
+        expect(screen.getByRole('link', {name: /水道料金の内訳と使用量の目安/}))
+            .toHaveAttribute('href', '/explanation/water');
         expect(screen.getByRole('link', {name: '家計負担割合の計算に戻る'})).toHaveAttribute('href', '/');
     });
 
@@ -109,6 +112,31 @@ describe('解説ページ', () => {
             .toHaveAttribute('href', 'https://www.eneos-power.co.jp/gas/contract/pdf/plan_hyojyun_20261101.pdf');
         expect(screen.getByText(/原料費調整額、割引、公的支援は含みません/)).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '都市ガスとLPガスの違い'})).toBeInTheDocument();
+        expect(screen.getByRole('link', {name: '解説一覧に戻る'}))
+            .toHaveAttribute('href', '/explanation');
+    });
+
+    it('水道料金の記事で料金内訳、東京都23区の例、公式情報へのリンクを表示する', () => {
+        render(<WaterExplanationPage/>);
+
+        expect(screen.getByRole('heading', {name: '水道料金の内訳と使用量の目安'})).toBeInTheDocument();
+        const billComponentsTable = screen.getByRole('table', {name: '水道料金の主な内訳'});
+        expect(within(billComponentsTable).getByRole('row', {name: /基本料金/})).toBeInTheDocument();
+        expect(within(billComponentsTable).getByRole('row', {name: /下水道料金/})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '使用量と料金を確認するときのポイント'})).toBeInTheDocument();
+        const calculationTable = screen.getByRole('table', {
+            name: '東京都23区でメーター口径20ミリ、月15立方メートル使用した場合の水道・下水道料金',
+        });
+        expect(within(calculationTable).getByRole('row', {name: /水道料金.*2,112円/})).toBeInTheDocument();
+        expect(within(calculationTable).getByRole('row', {name: /下水道料金.*1,463円/})).toBeInTheDocument();
+        expect(within(calculationTable).getByRole('row', {name: /合計.*約3,575円/})).toBeInTheDocument();
+        expect(screen.getByRole('link', {name: '東京都水道局の令和7年度調査'}))
+            .toHaveAttribute('href', 'https://www.waterworks.metro.tokyo.lg.jp/faq/qa-14/');
+        expect(screen.getByRole('link', {name: '東京都水道局の23区向け計算方法'}))
+            .toHaveAttribute('href', 'https://www.waterworks.metro.tokyo.lg.jp/tetsuduki/ryokin/keisan_23');
+        expect(screen.getByRole('link', {name: '2か月用早見表'}))
+            .toHaveAttribute('href', 'https://www.waterworks.metro.tokyo.lg.jp/tetsuduki/ryokin/hayami/rh_23ku');
+        expect(screen.getByRole('heading', {name: '水道料金は地域ごとに確認する'})).toBeInTheDocument();
         expect(screen.getByRole('link', {name: '解説一覧に戻る'}))
             .toHaveAttribute('href', '/explanation');
     });
