@@ -2,6 +2,7 @@ import {render, screen, within} from '@testing-library/react';
 import '@testing-library/jest-dom';
 import ExplanationIndexPage from '@/app/explanation/page';
 import CalculationExplanationPage from '@/app/explanation/calculation/page';
+import ElectricityExplanationPage from '@/app/explanation/electricity/page';
 import RentSubsidyExplanationPage from '@/app/explanation/rent-subsidy/page';
 import WifiExplanationPage from '@/app/explanation/wifi/page';
 
@@ -16,6 +17,8 @@ describe('解説ページ', () => {
             .toHaveAttribute('href', '/explanation/rent-subsidy');
         expect(screen.getByRole('link', {name: /アパート向けWi-Fiの選び方と料金の目安/}))
             .toHaveAttribute('href', '/explanation/wifi');
+        expect(screen.getByRole('link', {name: /電気料金の内訳と電力プランの比べ方/}))
+            .toHaveAttribute('href', '/explanation/electricity');
         expect(screen.getByRole('link', {name: '家計負担割合の計算に戻る'})).toHaveAttribute('href', '/');
     });
 
@@ -35,6 +38,46 @@ describe('解説ページ', () => {
 
         expect(screen.getByRole('heading', {name: '家賃補助を受ける場合の考え方'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '公平性を考える代表的な方法'})).toBeInTheDocument();
+        expect(screen.getByRole('link', {name: '解説一覧に戻る'}))
+            .toHaveAttribute('href', '/explanation');
+    });
+
+    it('電気料金の記事で東京都の主なプランと比較条件を表示する', () => {
+        render(<ElectricityExplanationPage/>);
+
+        expect(screen.getByRole('heading', {name: '電気料金の内訳と電力プランの比べ方'})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '電気料金の主な内訳'})).toBeInTheDocument();
+        const billComponentsTable = screen.getByRole('table', {name: '電気料金の主な内訳'});
+        expect(within(billComponentsTable).getByRole('row', {name: /燃料費調整額/})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '電力プランを比べるときのポイント'})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '東京都の主な電力プランを比べる例'})).toBeInTheDocument();
+        const comparisonTable = screen.getByRole('table', {
+            name: '東京都の一般家庭向け電力プランを30A・月260kWhで比較',
+        });
+        expect(within(comparisonTable).getByRole('row', {name: /東京電力EP 従量電灯B.*約9,861円/})).toBeInTheDocument();
+        expect(within(comparisonTable).getByRole('row', {name: /東京ガス 基本プラン.*約9,750円/})).toBeInTheDocument();
+        expect(within(comparisonTable).getByRole('row', {name: /CDエナジー ベーシックでんきB.*約9,640円/}))
+            .toBeInTheDocument();
+        expect(within(comparisonTable).getByRole('row', {name: /enひかり電気（2026年12月分）.*約8,320円/}))
+            .toBeInTheDocument();
+        expect(within(comparisonTable).getByRole('row', {name: /Looopでんき スマートタイムONE.*一律試算なし/}))
+            .toBeInTheDocument();
+        expect(within(comparisonTable).getByRole('link', {name: '東京電力EP 従量電灯B'}))
+            .toHaveAttribute('href', 'https://www.tepco.co.jp/ep/private/plan/old01.html');
+        expect(within(comparisonTable).getByRole('link', {name: '東京ガス 基本プラン'}))
+            .toHaveAttribute('href', 'https://home.tokyo-gas.co.jp/gas_power/plan/power/menu_basic.html');
+        expect(within(comparisonTable).getByRole('link', {name: 'CDエナジー ベーシックでんきB'}))
+            .toHaveAttribute('href', 'https://www.cdedirect.co.jp/plan/denki/basic_denki/');
+        expect(within(comparisonTable).getByRole('link', {name: 'enひかり電気（2026年12月分）'}))
+            .toHaveAttribute('href', 'https://enhikari.jp/document/enhikaridenkikaitei20260904.pdf');
+        expect(within(comparisonTable).getByRole('link', {name: /enひかり契約者向け・燃料費調整なし/}))
+            .toHaveAttribute('href', 'https://enhikari.jp/denki.html');
+        expect(within(comparisonTable).getByRole('link', {name: /2027年1月検針分から36.1円\/kWhに改定予定/}))
+            .toHaveAttribute('href', 'https://enhikari.jp/document/enhikaridenkikaitei20261204.pdf');
+        expect(within(comparisonTable).getByRole('link', {name: 'Looopでんき スマートタイムONE'}))
+            .toHaveAttribute('href', 'https://looop-denki.com/pr/smarttimeone/');
+        expect(screen.getByText(/燃料費調整額、再生可能エネルギー発電促進賦課金/)).toBeInTheDocument();
+        expect(screen.queryByRole('heading', {name: '夫婦での分担を決める方法'})).not.toBeInTheDocument();
         expect(screen.getByRole('link', {name: '解説一覧に戻る'}))
             .toHaveAttribute('href', '/explanation');
     });
