@@ -24,8 +24,8 @@ const articles = [
     },
     {
         href: '/explanation/electricity',
-        title: '電気料金の内訳と家計での分担方法',
-        description: '電気料金の内訳やプランの比べ方、夫婦で分担するときの考え方を説明します。',
+        title: '電気料金の内訳と電力プランの比べ方',
+        description: '電気料金の内訳や、家庭に合う電力プランの比べ方を説明します。',
     },
 ];
 
