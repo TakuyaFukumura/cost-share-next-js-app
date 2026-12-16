@@ -58,6 +58,8 @@ describe('解説ページ', () => {
         expect(within(comparisonTable).getByRole('row', {name: /東京ガス 基本プラン.*約9,750円/})).toBeInTheDocument();
         expect(within(comparisonTable).getByRole('row', {name: /CDエナジー ベーシックでんきB.*約9,640円/}))
             .toBeInTheDocument();
+        expect(within(comparisonTable).getByRole('row', {name: /enひかり電気（2026年12月分）.*約8,320円/}))
+            .toBeInTheDocument();
         expect(within(comparisonTable).getByRole('row', {name: /Looopでんき スマートタイムONE.*一律試算なし/}))
             .toBeInTheDocument();
         expect(within(comparisonTable).getByRole('link', {name: '東京電力EP 従量電灯B'}))
@@ -66,6 +68,12 @@ describe('解説ページ', () => {
             .toHaveAttribute('href', 'https://home.tokyo-gas.co.jp/gas_power/plan/power/menu_basic.html');
         expect(within(comparisonTable).getByRole('link', {name: 'CDエナジー ベーシックでんきB'}))
             .toHaveAttribute('href', 'https://www.cdedirect.co.jp/plan/denki/basic_denki/');
+        expect(within(comparisonTable).getByRole('link', {name: 'enひかり電気（2026年12月分）'}))
+            .toHaveAttribute('href', 'https://enhikari.jp/document/enhikaridenkikaitei20260904.pdf');
+        expect(within(comparisonTable).getByRole('link', {name: /enひかり契約者向け・燃料費調整なし/}))
+            .toHaveAttribute('href', 'https://enhikari.jp/denki.html');
+        expect(within(comparisonTable).getByRole('link', {name: /2027年1月検針分から36.1円\/kWhに改定予定/}))
+            .toHaveAttribute('href', 'https://enhikari.jp/document/enhikaridenkikaitei20261204.pdf');
         expect(within(comparisonTable).getByRole('link', {name: 'Looopでんき スマートタイムONE'}))
             .toHaveAttribute('href', 'https://looop-denki.com/pr/smarttimeone/');
         expect(screen.getByText(/燃料費調整額、再生可能エネルギー発電促進賦課金/)).toBeInTheDocument();

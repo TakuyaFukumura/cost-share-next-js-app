@@ -95,7 +95,7 @@ export default function ElectricityExplanationPage() {
                             <tr className="border-b border-gray-200 dark:border-gray-700">
                                 <th className="px-3 py-2 font-semibold">プラン</th>
                                 <th className="px-3 py-2 text-right font-semibold">30A基本料金</th>
-                                <th className="px-3 py-2 font-semibold">電力量料金単価（第1 / 第2 / 第3段階）</th>
+                                <th className="px-3 py-2 font-semibold">電力量料金単価</th>
                                 <th className="px-3 py-2 text-right font-semibold">260kWhの比較額</th>
                                 <th className="px-3 py-2 font-semibold">特徴・確認点</th>
                             </tr>
@@ -153,6 +153,39 @@ export default function ElectricityExplanationPage() {
                                     301kWh以上の段階単価が異なります。燃料費調整額に上限はありません。
                                 </td>
                             </tr>
+                            <tr className="border-b border-gray-100 dark:border-gray-700">
+                                <th scope="row" className="px-3 py-3 font-semibold">
+                                    <a
+                                        href="https://enhikari.jp/document/enhikaridenkikaitei20260904.pdf"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="text-blue-700 underline underline-offset-4 dark:text-blue-300"
+                                    >
+                                        enひかり電気（2026年12月分）
+                                    </a>
+                                </th>
+                                <td className="px-3 py-3 text-right">390円（60Aまで）</td>
+                                <td className="px-3 py-3">一律30.5円/kWh</td>
+                                <td className="px-3 py-3 text-right">約8,320円</td>
+                                <td className="px-3 py-3">
+                                    <a
+                                        href="https://enhikari.jp/denki.html"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="text-blue-700 underline underline-offset-4 dark:text-blue-300"
+                                    >
+                                        enひかり契約者向け・燃料費調整なし
+                                    </a>。
+                                    <a
+                                        href="https://enhikari.jp/document/enhikaridenkikaitei20261204.pdf"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="ml-1 text-blue-700 underline underline-offset-4 dark:text-blue-300"
+                                    >
+                                        2027年1月検針分から36.1円/kWhに改定予定
+                                    </a>
+                                </td>
+                            </tr>
                             <tr>
                                 <th scope="row" className="px-3 py-3 font-semibold">
                                     <a
@@ -175,8 +208,10 @@ export default function ElectricityExplanationPage() {
                     </table>
                 </div>
                 <p className="mt-4 leading-7 text-gray-700 dark:text-gray-300">
-                    260kWhの比較額は、120kWhまでの単価と残り140kWhの単価に基本料金を加えて算出し、1円未満を四捨五入しています。
+                    東京電力EP・東京ガス・CDエナジーは、120kWhまでの単価と残り140kWhの単価に基本料金を加算し、
+                    enひかり電気は一律の電力量単価に基本料金を加えて算出しています。いずれも1円未満を四捨五入しています。
                     使用量に応じて段階単価が変わり、燃料費調整額や割引の条件も異なるため、この金額だけで最終的な安さは判断できません。
+                    enひかり電気は2026年12月分の単価で計算しており、2027年1月検針分からの改定後は同じ条件で約9,776円です（政府支援による値引き前）。
                     東京電力EPとCDエナジーは2026年11月1日以降、東京ガスは2026年12月1日以降の料金表を使っています。
                     契約前に各社の最新料金表と自宅の使用実績で再試算してください。
                 </p>
