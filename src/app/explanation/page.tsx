@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
     title: '解説 | 家計負担割合計算アプリ',
-    description: '家計負担割合の計算方法や、家賃補助、電気料金、家庭用Wi-Fiについて説明します。',
+    description: '家計負担割合の計算方法や、家賃補助、電気・ガス料金、家庭用Wi-Fiについて説明します。',
 };
 
 const articles = [
@@ -26,6 +26,11 @@ const articles = [
         href: '/explanation/electricity',
         title: '電気料金の内訳と電力プランの比べ方',
         description: '電気料金の内訳や、家庭に合う電力プランの比べ方を説明します。',
+    },
+    {
+        href: '/explanation/gas',
+        title: 'ガス料金の内訳とガスプランの比べ方',
+        description: 'ガス料金の内訳や、家庭に合うガスプランの比べ方を説明します。',
     },
 ];
 
