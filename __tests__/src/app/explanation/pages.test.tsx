@@ -2,6 +2,7 @@ import {render, screen, within} from '@testing-library/react';
 import '@testing-library/jest-dom';
 import ExplanationIndexPage from '@/app/explanation/page';
 import CalculationExplanationPage from '@/app/explanation/calculation/page';
+import ElectricityExplanationPage from '@/app/explanation/electricity/page';
 import RentSubsidyExplanationPage from '@/app/explanation/rent-subsidy/page';
 import WifiExplanationPage from '@/app/explanation/wifi/page';
 
@@ -16,6 +17,8 @@ describe('解説ページ', () => {
             .toHaveAttribute('href', '/explanation/rent-subsidy');
         expect(screen.getByRole('link', {name: /アパート向けWi-Fiの選び方と料金の目安/}))
             .toHaveAttribute('href', '/explanation/wifi');
+        expect(screen.getByRole('link', {name: /電気料金の内訳と家計での分担方法/}))
+            .toHaveAttribute('href', '/explanation/electricity');
         expect(screen.getByRole('link', {name: '家計負担割合の計算に戻る'})).toHaveAttribute('href', '/');
     });
 
@@ -35,6 +38,19 @@ describe('解説ページ', () => {
 
         expect(screen.getByRole('heading', {name: '家賃補助を受ける場合の考え方'})).toBeInTheDocument();
         expect(screen.getByRole('heading', {name: '公平性を考える代表的な方法'})).toBeInTheDocument();
+        expect(screen.getByRole('link', {name: '解説一覧に戻る'}))
+            .toHaveAttribute('href', '/explanation');
+    });
+
+    it('電気料金の記事で内訳、プラン比較、家計での分担方法を説明する', () => {
+        render(<ElectricityExplanationPage/>);
+
+        expect(screen.getByRole('heading', {name: '電気料金の内訳と家計での分担方法'})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '電気料金の主な内訳'})).toBeInTheDocument();
+        expect(screen.getByRole('row', {name: /燃料費調整額/})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '電力プランを比べるときのポイント'})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '夫婦での分担を決める方法'})).toBeInTheDocument();
+        expect(screen.getByText(/予算の「光熱費」に含めるか/)).toBeInTheDocument();
         expect(screen.getByRole('link', {name: '解説一覧に戻る'}))
             .toHaveAttribute('href', '/explanation');
     });
