@@ -123,21 +123,15 @@ export default function BonusCalculator() {
                     <div className="grid gap-4 md:grid-cols-2">
                         <div className="rounded-lg border border-gray-200 p-4 dark:border-gray-700">
                             <h3 className="mb-2 font-medium">夫</h3>
-                            <p>
-                                残額：
-                                <span className={getAmountColorClass(summary.husbandRemaining)}>
-                                    {formatCurrency(summary.husbandRemaining)}
-                                </span>
-                            </p>
+                            <p>残額：<span className={getAmountColorClass(summary.husbandRemaining)}>
+                                {formatCurrency(summary.husbandRemaining)}
+                            </span></p>
                         </div>
                         <div className="rounded-lg border border-gray-200 p-4 dark:border-gray-700">
                             <h3 className="mb-2 font-medium">妻</h3>
-                            <p>
-                                残額：
-                                <span className={getAmountColorClass(summary.wifeRemaining)}>
-                                    {formatCurrency(summary.wifeRemaining)}
-                                </span>
-                            </p>
+                            <p>残額：<span className={getAmountColorClass(summary.wifeRemaining)}>
+                                {formatCurrency(summary.wifeRemaining)}
+                            </span></p>
                         </div>
                     </div>
                     <div className="mt-4 flex justify-between border-t pt-4 font-semibold">

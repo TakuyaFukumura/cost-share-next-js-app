@@ -146,91 +146,89 @@ export default function CashFlowCalculator() {
                 </div>
             </section>
 
-            <>
-                    <section className="rounded-xl bg-white p-6 shadow dark:bg-gray-800">
-                        <h2 className="mb-4 text-xl font-semibold">お金の流れ</h2>
-                        <div className="space-y-3" role="list" aria-label="家計のお金の流れ">
-                            <FlowRow
-                                source="夫口座"
-                                destination={`夫が直接払う項目：${formatItems(husbandItems)}`}
-                                amount={summary.husbandDirectPayment}
-                            />
-                            <FlowRow
-                                source="妻口座"
-                                destination={`妻が直接払う項目：${formatItems(wifeItems)}`}
-                                amount={summary.wifeDirectPayment}
-                            />
-                            <FlowRow
-                                source="夫口座"
-                                destination="共通口座への入金"
-                                amount={summary.husbandSharedDeposit}
-                            />
-                            <FlowRow
-                                source="妻口座"
-                                destination="共通口座への入金"
-                                amount={summary.wifeSharedDeposit}
-                            />
-                            <FlowRow
-                                source="共通口座"
-                                destination={`共通口座から支払う項目：${formatItems(sharedItems)}`}
-                                amount={summary.sharedAccountExpense}
-                            />
-                        </div>
-                        <div className="mt-5 grid gap-4 border-t pt-4 md:grid-cols-2">
-                            <div>
-                                <h3 className="mb-2 font-medium">目標負担額</h3>
-                                <p>夫（{(summary.husbandRatio * 100).toFixed(1)}%）：{formatCurrency(summary.husbandTarget)}</p>
-                                <p>妻（{(summary.wifeRatio * 100).toFixed(1)}%）：{formatCurrency(summary.wifeTarget)}</p>
-                            </div>
-                            <div>
-                                <h3 className="mb-2 font-medium">共通口座への入金</h3>
-                                <p>合計：{formatCurrency(summary.husbandSharedDeposit + summary.wifeSharedDeposit)}</p>
-                                <p>共通口座からの支出：{formatCurrency(summary.sharedAccountExpense)}</p>
-                            </div>
-                        </div>
-                    </section>
+            <section className="rounded-xl bg-white p-6 shadow dark:bg-gray-800">
+                <h2 className="mb-4 text-xl font-semibold">お金の流れ</h2>
+                <ul className="space-y-3" aria-label="家計のお金の流れ">
+                    <FlowRow
+                        source="夫口座"
+                        destination={`夫が直接払う項目：${formatItems(husbandItems)}`}
+                        amount={summary.husbandDirectPayment}
+                    />
+                    <FlowRow
+                        source="妻口座"
+                        destination={`妻が直接払う項目：${formatItems(wifeItems)}`}
+                        amount={summary.wifeDirectPayment}
+                    />
+                    <FlowRow
+                        source="夫口座"
+                        destination="共通口座への入金"
+                        amount={summary.husbandSharedDeposit}
+                    />
+                    <FlowRow
+                        source="妻口座"
+                        destination="共通口座への入金"
+                        amount={summary.wifeSharedDeposit}
+                    />
+                    <FlowRow
+                        source="共通口座"
+                        destination={`共通口座から支払う項目：${formatItems(sharedItems)}`}
+                        amount={summary.sharedAccountExpense}
+                    />
+                </ul>
+                <div className="mt-5 grid gap-4 border-t pt-4 md:grid-cols-2">
+                    <div>
+                        <h3 className="mb-2 font-medium">目標負担額</h3>
+                        <p>夫（{(summary.husbandRatio * 100).toFixed(1)}%）：{formatCurrency(summary.husbandTarget)}</p>
+                        <p>妻（{(summary.wifeRatio * 100).toFixed(1)}%）：{formatCurrency(summary.wifeTarget)}</p>
+                    </div>
+                    <div>
+                        <h3 className="mb-2 font-medium">共通口座への入金</h3>
+                        <p>合計：{formatCurrency(summary.husbandSharedDeposit + summary.wifeSharedDeposit)}</p>
+                        <p>共通口座からの支出：{formatCurrency(summary.sharedAccountExpense)}</p>
+                    </div>
+                </div>
+            </section>
 
-                    <section className="rounded-xl bg-white p-6 shadow dark:bg-gray-800">
-                        <h2 className="mb-4 text-xl font-semibold">支払い前の共通口座入金</h2>
-                        <div className="grid gap-4 md:grid-cols-2">
-                            <PersonAmount name="夫" label="入金額" amount={summary.husbandSharedDeposit}/>
-                            <PersonAmount name="妻" label="入金額" amount={summary.wifeSharedDeposit}/>
-                        </div>
-                        <div className="mt-4 flex justify-between border-t pt-4 font-semibold">
-                            <span>入金合計</span>
-                            <span>{formatCurrency(summary.husbandSharedDeposit + summary.wifeSharedDeposit)}</span>
-                        </div>
-                    </section>
+            <section className="rounded-xl bg-white p-6 shadow dark:bg-gray-800">
+                <h2 className="mb-4 text-xl font-semibold">支払い前の共通口座入金</h2>
+                <div className="grid gap-4 md:grid-cols-2">
+                    <PersonAmount name="夫" label="入金額" amount={summary.husbandSharedDeposit}/>
+                    <PersonAmount name="妻" label="入金額" amount={summary.wifeSharedDeposit}/>
+                </div>
+                <div className="mt-4 flex justify-between border-t pt-4 font-semibold">
+                    <span>入金合計</span>
+                    <span>{formatCurrency(summary.husbandSharedDeposit + summary.wifeSharedDeposit)}</span>
+                </div>
+            </section>
 
-                    <section className="rounded-xl bg-white p-6 shadow dark:bg-gray-800">
-                        <h2 className="mb-4 text-xl font-semibold">直接払い後の夫婦間精算</h2>
-                        {summary.settlementAmount > 0 && summary.settlementFrom && summary.settlementTo ? (
-                            <p role="status" className="rounded-lg bg-amber-50 p-4 font-semibold text-amber-950
-                                dark:bg-amber-950 dark:text-amber-100">
-                                {summary.settlementFrom === 'husband' ? '夫' : '妻'}から
-                                {summary.settlementTo === 'husband' ? '夫' : '妻'}へ
-                                {formatCurrency(summary.settlementAmount)}を精算します。
-                            </p>
-                        ) : (
-                            <p role="status" className="rounded-lg bg-green-50 p-4 text-green-900
-                                dark:bg-green-950 dark:text-green-100">
-                                追加の夫婦間精算はありません。
-                            </p>
-                        )}
-                        <div className="mt-4 grid gap-4 md:grid-cols-2">
-                            <PersonAmount name="夫" label="精算後の最終負担額" amount={summary.husbandFinalBurden}/>
-                            <PersonAmount name="妻" label="精算後の最終負担額" amount={summary.wifeFinalBurden}/>
-                        </div>
-                    </section>
+            <section className="rounded-xl bg-white p-6 shadow dark:bg-gray-800">
+                <h2 className="mb-4 text-xl font-semibold">直接払い後の夫婦間精算</h2>
+                {summary.settlementAmount > 0 && summary.settlementFrom && summary.settlementTo ? (
+                    <output className="block rounded-lg bg-amber-50 p-4 font-semibold text-amber-950
+                        dark:bg-amber-950 dark:text-amber-100">
+                        {summary.settlementFrom === 'husband' ? '夫' : '妻'}から
+                        {summary.settlementTo === 'husband' ? '夫' : '妻'}へ
+                        {formatCurrency(summary.settlementAmount)}を精算します。
+                    </output>
+                ) : (
+                    <output className="block rounded-lg bg-green-50 p-4 text-green-900
+                        dark:bg-green-950 dark:text-green-100">
+                        追加の夫婦間精算はありません。
+                    </output>
+                )}
+                <div className="mt-4 grid gap-4 md:grid-cols-2">
+                    <PersonAmount name="夫" label="精算後の最終負担額" amount={summary.husbandFinalBurden}/>
+                    <PersonAmount name="妻" label="精算後の最終負担額" amount={summary.wifeFinalBurden}/>
+                </div>
+            </section>
 
-                    <section className="rounded-xl bg-white p-6 shadow dark:bg-gray-800">
-                        <h2 className="mb-4 text-xl font-semibold">精算後の残額</h2>
-                        <div className="grid gap-4 md:grid-cols-2">
-                            <PersonAmount name="夫" label="資産形成分控除後の収入 - 最終負担額" amount={summary.husbandRemaining}/>
-                            <PersonAmount name="妻" label="資産形成分控除後の収入 - 最終負担額" amount={summary.wifeRemaining}/>
-                        </div>
-                    </section>
-            </>
+            <section className="rounded-xl bg-white p-6 shadow dark:bg-gray-800">
+                <h2 className="mb-4 text-xl font-semibold">精算後の残額</h2>
+                <div className="grid gap-4 md:grid-cols-2">
+                    <PersonAmount name="夫" label="資産形成分控除後の収入 - 最終負担額" amount={summary.husbandRemaining}/>
+                    <PersonAmount name="妻" label="資産形成分控除後の収入 - 最終負担額" amount={summary.wifeRemaining}/>
+                </div>
+            </section>
         </div>
     );
 }
@@ -239,19 +237,19 @@ function formatItems(items: {item: string}[]) {
     return items.length > 0 ? items.map(({item}) => item).join('、') : 'なし';
 }
 
-function FlowRow({source, destination, amount}: {source: string; destination: string; amount: number}) {
+function FlowRow({source, destination, amount}: Readonly<{source: string; destination: string; amount: number}>) {
     return (
-        <div role="listitem" className="grid gap-2 rounded-lg border border-gray-200 p-3 dark:border-gray-700 sm:grid-cols-[9rem_2rem_1fr_auto]
+        <li className="grid gap-2 rounded-lg border border-gray-200 p-3 dark:border-gray-700 sm:grid-cols-[9rem_2rem_1fr_auto]
             sm:items-center">
             <span className="font-medium">{source}</span>
             <span aria-hidden="true" className="text-center text-blue-600 dark:text-blue-400">→</span>
             <span>{destination}</span>
             <strong className={getAmountColorClass(amount)}>{formatCurrency(amount)}</strong>
-        </div>
+        </li>
     );
 }
 
-function PersonAmount({name, label, amount}: {name: string; label: string; amount: number}) {
+function PersonAmount({name, label, amount}: Readonly<{name: string; label: string; amount: number}>) {
     return (
         <div className="rounded-lg border border-gray-200 p-4 dark:border-gray-700">
             <h3 className="mb-2 font-medium">{name}</h3>
