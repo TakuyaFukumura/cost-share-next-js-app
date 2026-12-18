@@ -1,9 +1,15 @@
 import React from 'react';
 import {fireEvent, render, screen} from '@testing-library/react';
+import {downloadFile} from '@/lib/downloadFile';
 import Calculator from '@/app/components/Calculator';
 import {HouseholdDataProvider} from '@/app/components/HouseholdDataProvider';
 
+jest.mock('@/lib/downloadFile', () => ({
+    downloadFile: jest.fn(),
+}));
+
 const hasTextContent = (text: string) => (_: string, element: Element | null) => element?.textContent === text;
+const mockDownloadFile = jest.mocked(downloadFile);
 
 describe('Calculator', () => {
     const props = {
@@ -27,6 +33,10 @@ describe('Calculator', () => {
             </HouseholdDataProvider>,
         );
     };
+
+    beforeEach(() => {
+        mockDownloadFile.mockClear();
+    });
 
     it('初期値から負担割合と支出を表示する', () => {
         renderCalculator();
@@ -112,5 +122,35 @@ describe('Calculator', () => {
         expect(screen.getByText(hasTextContent('支出：0円'))).toBeInTheDocument();
         expect(screen.getByText(hasTextContent('支出：30,000円'))).toBeInTheDocument();
         expect(screen.getByText(hasTextContent('資産形成分控除後の収入 - 支出：10,000円'))).toBeInTheDocument();
+    });
+
+    it('CSVとJSONを別々に最新の入力状態でダウンロードする', () => {
+        renderCalculator();
+
+        fireEvent.change(screen.getByLabelText('夫'), {target: {value: '240000'}});
+        fireEvent.change(screen.getByLabelText('家賃の予算'), {target: {value: '200000'}});
+
+        fireEvent.click(screen.getByRole('button', {name: 'CSVをダウンロード'}));
+
+        expect(mockDownloadFile).toHaveBeenLastCalledWith(expect.objectContaining({
+            fileName: expect.stringMatching(/\.csv$/),
+            mimeType: 'text/csv;charset=utf-8',
+            content: expect.stringContaining('計算結果,手取り月収（円）,240000,200000,440000'),
+        }));
+
+        fireEvent.click(screen.getByRole('button', {name: 'JSONをダウンロード'}));
+
+        const jsonCall = mockDownloadFile.mock.calls.at(-1)?.[0];
+        expect(jsonCall?.fileName).toMatch(/\.json$/);
+        expect(jsonCall?.mimeType).toBe('application/json;charset=utf-8');
+        expect(JSON.parse(jsonCall?.content ?? '{}')).toMatchObject({
+            income: {husband: 240000, wife: 200000, total: 440000},
+            budgetTotal: 230000,
+            budgetItems: [
+                {category: 'fixed_cost', item: '家賃', amount: 200000},
+                {category: 'investment', item: '共通貯金', amount: 30000},
+            ],
+        });
+        expect(mockDownloadFile).toHaveBeenCalledTimes(2);
     });
 });
