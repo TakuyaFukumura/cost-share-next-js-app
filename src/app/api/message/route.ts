@@ -4,7 +4,7 @@ import {getMessage} from '../../../../lib/database';
 /**
  * メッセージを取得するAPIエンドポイント
  */
-export async function GET() {
+export function GET() {
     try {
         const message = getMessage();
         return NextResponse.json({message});
