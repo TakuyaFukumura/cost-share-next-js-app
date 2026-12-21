@@ -38,27 +38,39 @@ describe('Calculator', () => {
         mockDownloadFile.mockClear();
     });
 
-    it('初期値から負担割合と支出を表示する', () => {
+    it('初期値は完全折半で負担割合と支出を表示する', () => {
         renderCalculator();
 
         expect(screen.getByDisplayValue('230000')).toBeInTheDocument();
         expect(screen.getByLabelText('家賃の予算')).toHaveValue(150000);
-        expect(screen.getByText('負担割合：54.5%')).toBeInTheDocument();
-        expect(screen.getByText(hasTextContent('支出：98,182円'))).toBeInTheDocument();
-        expect(screen.getByText('負担割合：45.5%')).toBeInTheDocument();
-        expect(screen.getByText(hasTextContent('支出：81,818円'))).toBeInTheDocument();
-        expect(screen.getByText(hasTextContent('資産形成分控除後の収入 - 支出：81,818円'))).toBeInTheDocument();
-        expect(screen.getByText(hasTextContent('資産形成分控除後の収入 - 支出：68,182円'))).toBeInTheDocument();
-        expect(screen.getByText(hasTextContent('330,000円'))).toBeInTheDocument();
+        expect(screen.getByRole('radio', {name: '完全折半'})).toBeChecked();
+        expect(screen.getByRole('heading', {name: '計算結果（完全折半）'})).toBeInTheDocument();
+        expect(screen.getAllByText('負担割合：50.0%')).toHaveLength(2);
+        expect(screen.getAllByText(hasTextContent('支出：90,000円'))).toHaveLength(2);
+        expect(screen.getByText(hasTextContent('資産形成分控除後の収入 - 支出：90,000円'))).toBeInTheDocument();
+        expect(screen.getByText(hasTextContent('資産形成分控除後の収入 - 支出：60,000円'))).toBeInTheDocument();
+        expect(screen.getByText(hasTextContent('150,000円'))).toBeInTheDocument();
         expect(screen.getAllByRole('heading', {level: 2}).map((heading) => heading.textContent)).toEqual([
             '手取り月収',
             '資産形成分を先取り',
             '共通予算',
-            '計算結果',
+            '計算結果（完全折半）',
             '収支',
         ]);
         expect(screen.getAllByText('合計')).toHaveLength(2);
         expect(screen.getByText(hasTextContent('150,000円'))).toBeInTheDocument();
+    });
+
+    it('負担方法を切り替えると計算結果が更新される', () => {
+        renderCalculator();
+
+        fireEvent.click(screen.getByRole('radio', {name: '収入割合'}));
+
+        expect(screen.getByRole('heading', {name: '計算結果（収入割合）'})).toBeInTheDocument();
+        expect(screen.getByText('負担割合：54.5%')).toBeInTheDocument();
+        expect(screen.getByText(hasTextContent('支出：98,182円'))).toBeInTheDocument();
+        expect(screen.getByText('負担割合：45.5%')).toBeInTheDocument();
+        expect(screen.getByText(hasTextContent('支出：81,818円'))).toBeInTheDocument();
     });
 
     it('入力変更時に計算結果をリアルタイム更新する', () => {
@@ -81,17 +93,17 @@ describe('Calculator', () => {
 
         expect(screen.getByLabelText('家賃の予算')).toHaveValue(200000);
         expect(screen.getByText(hasTextContent('230,000円'))).toBeInTheDocument();
-        expect(screen.getByText(hasTextContent('125,455円'))).toBeInTheDocument();
-        expect(screen.getByText(hasTextContent('104,545円'))).toBeInTheDocument();
+        expect(screen.getAllByText(hasTextContent('115,000円'))).toHaveLength(2);
     });
 
     it('食費を含む共通予算全体を収入割合で計算する', () => {
         renderCalculator({
-                budgetItems: [
-                    {category: 'fixed_cost', item: '食費', amount: 50000, isActive: true},
-                    {category: 'fixed_cost', item: '家賃', amount: 150000, isActive: true},
-                ],
-            });
+            budgetItems: [
+                {category: 'fixed_cost', item: '食費', amount: 50000, isActive: true},
+                {category: 'fixed_cost', item: '家賃', amount: 150000, isActive: true},
+            ],
+        });
+        fireEvent.click(screen.getByRole('radio', {name: '収入割合'}));
 
         expect(screen.queryByText('食費負担割合')).not.toBeInTheDocument();
         expect(screen.queryByRole('checkbox', {name: '食費負担割合を個別に設定'})).not.toBeInTheDocument();
@@ -116,6 +128,7 @@ describe('Calculator', () => {
             husbandIncomeDefault: 40000,
             wifeIncomeDefault: 90000,
         });
+        fireEvent.click(screen.getByRole('radio', {name: '収入割合'}));
 
         expect(screen.getByText('負担割合：0.0%')).toBeInTheDocument();
         expect(screen.getByText('負担割合：100.0%')).toBeInTheDocument();
@@ -135,8 +148,10 @@ describe('Calculator', () => {
         expect(mockDownloadFile).toHaveBeenLastCalledWith(expect.objectContaining({
             fileName: expect.stringMatching(/\.csv$/),
             mimeType: 'text/csv;charset=utf-8',
-            content: expect.stringContaining('計算結果,手取り月収（円）,240000,200000,440000'),
         }));
+        const csvContent = mockDownloadFile.mock.calls.at(-1)?.[0].content ?? '';
+        expect(csvContent).toContain('計算結果,負担方法,,,完全折半');
+        expect(csvContent).toContain('計算結果,手取り月収（円）,240000,200000,440000');
 
         fireEvent.click(screen.getByRole('button', {name: 'JSONをダウンロード'}));
 
@@ -145,6 +160,7 @@ describe('Calculator', () => {
         expect(jsonCall?.mimeType).toBe('application/json;charset=utf-8');
         expect(JSON.parse(jsonCall?.content ?? '{}')).toMatchObject({
             income: {husband: 240000, wife: 200000, total: 440000},
+            sharingMethod: 'equal_split',
             budgetTotal: 230000,
             budgetItems: [
                 {category: 'fixed_cost', item: '家賃', amount: 200000},
@@ -152,5 +168,18 @@ describe('Calculator', () => {
             ],
         });
         expect(mockDownloadFile).toHaveBeenCalledTimes(2);
+    });
+
+    it('ダウンロードに選択した負担方法を反映する', () => {
+        renderCalculator();
+        fireEvent.click(screen.getByRole('radio', {name: '収入割合'}));
+        fireEvent.click(screen.getByRole('button', {name: 'JSONをダウンロード'}));
+
+        const jsonCall = mockDownloadFile.mock.calls.at(-1)?.[0];
+        expect(JSON.parse(jsonCall?.content ?? '{}').sharingMethod).toBe('income_ratio');
+
+        fireEvent.click(screen.getByRole('button', {name: 'CSVをダウンロード'}));
+        expect(mockDownloadFile.mock.calls.at(-1)?.[0].content)
+            .toContain('計算結果,負担方法,,,収入割合');
     });
 });

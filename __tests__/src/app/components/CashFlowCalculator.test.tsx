@@ -79,6 +79,7 @@ describe('CashFlowCalculator', () => {
             </HouseholdDataProvider>,
         );
 
+        fireEvent.click(screen.getByRole('radio', {name: '収入割合'}));
         fireEvent.change(screen.getByLabelText('夫の手取り月収'), {target: {value: '250000'}});
         expect(screen.getByText('負担割合：55.6%')).toBeInTheDocument();
 
@@ -101,12 +102,14 @@ describe('CashFlowCalculator', () => {
 
         fireEvent.change(screen.getByLabelText('夫'), {target: {value: '250000'}});
         fireEvent.change(screen.getByLabelText('家賃の予算'), {target: {value: '100000'}});
+        fireEvent.click(screen.getByRole('radio', {name: '収入割合'}));
         fireEvent.click(screen.getByRole('button', {name: 'お金の流れへ'}));
 
         expect(screen.getByLabelText('夫の手取り月収')).toHaveValue(250000);
         expect(screen.getByLabelText('家賃の予算')).toHaveValue(100000);
         fireEvent.change(screen.getByLabelText('家賃の支払元'), {target: {value: 'shared'}});
         fireEvent.click(screen.getByRole('button', {name: '計算画面へ'}));
+        expect(screen.getByRole('radio', {name: '完全折半'})).toBeChecked();
         fireEvent.click(screen.getByRole('button', {name: 'お金の流れへ'}));
 
         expect(screen.getByLabelText('家賃の予算')).toHaveValue(100000);

@@ -1,9 +1,12 @@
 import {getIncomeAfterAssetFormation} from './income';
 
+export type SharingMethod = 'equal_split' | 'income_ratio';
+
 export interface CalculationInputs {
     husbandIncome: number;
     wifeIncome: number;
     totalBudget: number;
+    sharingMethod: SharingMethod;
 }
 
 export interface CalculationSummary extends CalculationInputs {
@@ -23,16 +26,18 @@ export const calculateHouseholdSummary = ({
     husbandIncome,
     wifeIncome,
     totalBudget,
+    sharingMethod,
 }: CalculationInputs): CalculationSummary => {
     const husbandAvailableIncome = getIncomeAfterAssetFormation(husbandIncome);
     const wifeAvailableIncome = getIncomeAfterAssetFormation(wifeIncome);
     const totalAvailableIncome = husbandAvailableIncome + wifeAvailableIncome;
 
-    if (totalAvailableIncome <= 0) {
+    if (sharingMethod === 'income_ratio' && totalAvailableIncome <= 0) {
         return {
             husbandIncome,
             wifeIncome,
             totalBudget,
+            sharingMethod,
             husbandAvailableIncome,
             wifeAvailableIncome,
             totalAvailableIncome,
@@ -46,15 +51,22 @@ export const calculateHouseholdSummary = ({
         };
     }
 
-    const husbandRatio = husbandAvailableIncome / totalAvailableIncome;
-    const wifeRatio = wifeAvailableIncome / totalAvailableIncome;
-    const husbandContribution = Math.round(totalBudget * husbandRatio);
+    const husbandRatio = sharingMethod === 'equal_split'
+        ? 0.5
+        : husbandAvailableIncome / totalAvailableIncome;
+    const wifeRatio = sharingMethod === 'equal_split'
+        ? 0.5
+        : wifeAvailableIncome / totalAvailableIncome;
+    const husbandContribution = sharingMethod === 'equal_split'
+        ? Math.ceil(totalBudget / 2)
+        : Math.round(totalBudget * husbandRatio);
     const wifeContribution = totalBudget - husbandContribution;
 
     return {
         husbandIncome,
         wifeIncome,
         totalBudget,
+        sharingMethod,
         husbandAvailableIncome,
         wifeAvailableIncome,
         totalAvailableIncome,

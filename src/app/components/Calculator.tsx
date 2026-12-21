@@ -1,13 +1,13 @@
 'use client';
 
-import {useMemo} from 'react';
+import {useMemo, useState} from 'react';
 import {
     createCalculationExportData,
     getCalculationExportFilename,
     serializeCalculationCsv,
     serializeCalculationJson,
 } from '@/lib/calculationExport';
-import {calculateHouseholdSummary} from '@/lib/calculation';
+import {calculateHouseholdSummary, type SharingMethod} from '@/lib/calculation';
 import {downloadFile} from '@/lib/downloadFile';
 import AssetFormationSummary from './AssetFormationSummary';
 import {useHouseholdData} from './HouseholdDataProvider';
@@ -17,6 +17,7 @@ const getAmountColorClass = (amount: number) =>
     amount < 0 ? 'text-red-600 dark:text-red-400' : 'text-gray-900 dark:text-gray-100';
 
 export default function Calculator() {
+    const [sharingMethod, setSharingMethod] = useState<SharingMethod>('equal_split');
     const {
         husbandIncome,
         setHusbandIncome,
@@ -38,7 +39,8 @@ export default function Calculator() {
         husbandIncome,
         wifeIncome,
         totalBudget,
-    }), [husbandIncome, totalBudget, wifeIncome]);
+        sharingMethod,
+    }), [husbandIncome, sharingMethod, totalBudget, wifeIncome]);
     const exportData = useMemo(() => createCalculationExportData(summary, editableBudgetItems), [
         editableBudgetItems,
         summary,
@@ -119,7 +121,50 @@ export default function Calculator() {
                 </section>
 
                 <section className="bg-white dark:bg-gray-800 rounded-xl shadow p-6">
-                    <h2 className="text-xl font-semibold mb-4">計算結果</h2>
+                    <fieldset>
+                        <legend className="mb-3 text-xl font-semibold">負担方法</legend>
+                        <div className="flex flex-wrap gap-3">
+                            {([
+                                ['income_ratio', '収入割合'],
+                                ['equal_split', '完全折半'],
+                            ] as const).map(([method, label]) => (
+                                <label
+                                    key={method}
+                                    className={`flex cursor-pointer items-center gap-2 rounded-lg border px-4 py-3 ${
+                                        sharingMethod === method
+                                            ? 'border-blue-600 bg-blue-50 text-blue-900 dark:bg-blue-950/40 dark:text-blue-100'
+                                            : 'border-gray-300 dark:border-gray-600'
+                                    }`}
+                                >
+                                    <input
+                                        type="radio"
+                                        name="sharingMethod"
+                                        value={method}
+                                        checked={sharingMethod === method}
+                                        onChange={() => setSharingMethod(method)}
+                                        className="accent-blue-600"
+                                    />
+                                    <span>{label}</span>
+                                </label>
+                            ))}
+                        </div>
+                        <p className="mt-3 text-sm text-gray-600 dark:text-gray-300">
+                            {sharingMethod === 'equal_split'
+                                ? '共通予算を半分ずつ負担します。予算が奇数円の場合は夫が1円多く負担します。'
+                                : '資産形成分を控除した後の収入割合で負担額を計算します。'}
+                        </p>
+                        {sharingMethod === 'equal_split' && summary.totalAvailableIncome === 0 && (
+                            <p className="mt-2 text-sm text-amber-700 dark:text-amber-300">
+                                負担計算対象収入が0円のため、支出後の残額はマイナスになります。
+                            </p>
+                        )}
+                    </fieldset>
+                </section>
+
+                <section className="bg-white dark:bg-gray-800 rounded-xl shadow p-6">
+                    <h2 className="text-xl font-semibold mb-4">
+                        計算結果（{sharingMethod === 'equal_split' ? '完全折半' : '収入割合'}）
+                    </h2>
                     <div className="grid md:grid-cols-2 gap-4">
                         <div className="rounded-lg border border-gray-200 dark:border-gray-700 p-4">
                             <h3 className="font-medium mb-2">夫</h3>

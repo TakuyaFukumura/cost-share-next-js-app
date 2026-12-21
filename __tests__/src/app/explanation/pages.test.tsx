@@ -28,12 +28,15 @@ describe('解説ページ', () => {
         expect(screen.getByRole('link', {name: '家計負担割合の計算に戻る'})).toHaveAttribute('href', '/');
     });
 
-    it('計算ロジック記事で収入割合による分担と例外注記を説明する', () => {
+    it('計算ロジック記事で負担方法ごとの分担と例外注記を説明する', () => {
         render(<CalculationExplanationPage/>);
 
         expect(screen.getByRole('heading', {name: '計算のしくみ'})).toBeInTheDocument();
-        expect(screen.getByText('共通予算を収入割合で分ける')).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '負担方法を選択'})).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '収入割合の場合'})).toBeInTheDocument();
         expect(screen.getByText('夫の支出 = round(共通予算合計 × 夫の負担割合)')).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name: '完全折半の場合'})).toBeInTheDocument();
+        expect(screen.getByText('夫の支出 = ceil(共通予算合計 ÷ 2)')).toBeInTheDocument();
         expect(screen.getAllByText(/合計負担計算対象収入が0円の場合/)).toHaveLength(2);
         expect(screen.getByRole('link', {name: '解説一覧に戻る'}))
             .toHaveAttribute('href', '/explanation');
