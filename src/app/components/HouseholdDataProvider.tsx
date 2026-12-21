@@ -32,6 +32,18 @@ interface HouseholdDataProviderProps {
 
 const HouseholdDataContext = createContext<HouseholdDataContextValue | undefined>(undefined);
 
+const getDefaultPaymentSource = (item: BudgetCsvRow): PaymentSource => {
+    if (item.item === '家賃') {
+        return 'wife';
+    }
+
+    if (['光熱費', 'Wi-Fi', '水道代'].includes(item.item)) {
+        return 'husband';
+    }
+
+    return 'shared';
+};
+
 export function HouseholdDataProvider({
     children,
     husbandIncomeDefault,
@@ -44,11 +56,7 @@ export function HouseholdDataProvider({
     const [paymentSources, setPaymentSources] = useState<Record<string, PaymentSource>>(() =>
         Object.fromEntries(budgetItemsDefault.map((item) => [
             getBudgetItemKey(item),
-            item.item === '家賃'
-                ? 'wife'
-                : ['光熱費', 'Wi-Fi', '水道代'].includes(item.item)
-                    ? 'husband'
-                    : 'shared',
+            getDefaultPaymentSource(item),
         ])),
     );
 

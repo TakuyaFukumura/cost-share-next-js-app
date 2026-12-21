@@ -1,6 +1,6 @@
 import Database from 'better-sqlite3';
-import {join} from 'path';
-import fs from 'fs';
+import {join} from 'node:path';
+import fs from 'node:fs';
 
 // データベースファイルのパス
 const dbPath = join(process.cwd(), 'data', 'app.db');
