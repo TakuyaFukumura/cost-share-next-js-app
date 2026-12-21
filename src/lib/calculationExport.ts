@@ -1,5 +1,5 @@
 import type {BudgetCsvRow} from '@/lib/csv';
-import type {CalculationSummary} from './calculation';
+import type {CalculationSummary, SharingMethod} from './calculation';
 
 interface HouseholdAmounts {
     husband: number;
@@ -9,6 +9,7 @@ interface HouseholdAmounts {
 
 export interface CalculationExportData {
     income: HouseholdAmounts;
+    sharingMethod: SharingMethod;
     assetFormation: HouseholdAmounts;
     availableIncome: HouseholdAmounts;
     contributionRatio: {
@@ -47,6 +48,7 @@ export const createCalculationExportData = (
         wife: summary.wifeIncome,
         total: summary.husbandIncome + summary.wifeIncome,
     },
+    sharingMethod: summary.sharingMethod,
     assetFormation: {
         husband: summary.husbandIncome - summary.husbandAvailableIncome,
         wife: summary.wifeIncome - summary.wifeAvailableIncome,
@@ -79,6 +81,13 @@ export const createCalculationExportData = (
 export const serializeCalculationCsv = (data: CalculationExportData) => {
     const rows: CsvValue[][] = [
         ['区分', '項目', '夫', '妻', '世帯合計'],
+        [
+            '計算結果',
+            '負担方法',
+            '',
+            '',
+            data.sharingMethod === 'equal_split' ? '完全折半' : '収入割合',
+        ],
         ['計算結果', '手取り月収（円）', data.income.husband, data.income.wife, data.income.total],
         ['計算結果', '資産形成分控除額（円）', data.assetFormation.husband, data.assetFormation.wife, data.assetFormation.total],
         ['計算結果', '負担計算対象収入（円）', data.availableIncome.husband, data.availableIncome.wife, data.availableIncome.total],
@@ -87,7 +96,7 @@ export const serializeCalculationCsv = (data: CalculationExportData) => {
             '負担割合（%）',
             (data.contributionRatio.husband * 100).toFixed(1),
             (data.contributionRatio.wife * 100).toFixed(1),
-            data.availableIncome.total > 0 ? '100.0' : '0.0',
+            ((data.contributionRatio.husband + data.contributionRatio.wife) * 100).toFixed(1),
         ],
         ['計算結果', '支出（円）', data.contribution.husband, data.contribution.wife, data.contribution.total],
         ['計算結果', '拠出後の残額（円）', data.remaining.husband, data.remaining.wife, data.remaining.total],
